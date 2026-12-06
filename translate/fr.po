@@ -1,0 +1,148 @@
+# French translation of What's the Shortcut?
+# This file is distributed under the same license as the What's the Shortcut? package.
+msgid ""
+msgstr ""
+"Project-Id-Version: What's the Shortcut? 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 19:18+0100\n"
+"PO-Revision-Date: 2026-12-06 17:45+0100\n"
+"Last-Translator: Mirilindo\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: package/contents/ui/GlobalShortcuts.qml:94
+msgid "The KGlobalAccel service did not answer."
+msgstr "Le service KGlobalAccel n'a pas répondu."
+
+#: package/contents/ui/ShortcutList.qml:74
+msgctxt "@info label next to the section of the active application"
+msgid "Active Window"
+msgstr "Fenêtre active"
+
+#: package/contents/ui/ShortcutList.qml:115
+msgctxt "@info:accessible between two alternative shortcuts"
+msgid "or"
+msgstr "ou"
+
+#: package/contents/ui/main.qml:34
+msgid "Switch Between Windows"
+msgstr "Naviguer parmi les fenêtres"
+
+#: package/contents/ui/main.qml:35
+msgid "Virtual Desktops and Screens"
+msgstr "Bureaux virtuels et écrans"
+
+#: package/contents/ui/main.qml:36
+msgid "Windows"
+msgstr "Fenêtres"
+
+#: package/contents/ui/main.qml:37
+msgid "Tiling"
+msgstr "Mosaïque"
+
+#: package/contents/ui/main.qml:38
+msgid "Move Window to Desktop or Screen"
+msgstr "Envoyer la fenêtre vers un bureau ou un écran"
+
+#: package/contents/ui/main.qml:39
+msgid "Overview and Effects"
+msgstr "Aperçu et effets"
+
+#: package/contents/ui/main.qml:40
+msgid "Zoom and Pointer"
+msgstr "Zoom et pointeur"
+
+#: package/contents/ui/main.qml:41
+msgid "Window Manager: Other"
+msgstr "Gestionnaire de fenêtres : autres"
+
+#: package/contents/ui/main.qml:43
+msgctxt "@item global shortcut that starts an app"
+msgid "Launch %1"
+msgstr "Lancer %1"
+
+#: package/contents/ui/main.qml:192 package/contents/ui/main.qml:335
+msgctxt "@info search keyword"
+msgid "conflict"
+msgstr "conflit"
+
+#: package/contents/ui/main.qml:201
+msgctxt "@title section of the most useful desktop shortcuts"
+msgid "Essentials"
+msgstr "L'essentiel"
+
+#: package/contents/ui/main.qml:210
+msgid ""
+"Press its key to use it. It cannot be run from here: its effect cannot be "
+"undone."
+msgstr ""
+"Appuyez sur sa touche pour l'utiliser. Impossible de la lancer d'ici : son "
+"effet est irréversible."
+
+#: package/contents/ui/main.qml:211
+msgid ""
+"Press its key in the window to use it. It cannot be run from here: it acts "
+"on what is selected there, which cannot be seen from here."
+msgstr ""
+"Appuyez sur sa touche dans la fenêtre pour l'utiliser. Impossible de la "
+"lancer d'ici : elle porte sur ce qui y est sélectionné, invisible d'ici."
+
+#: package/contents/ui/main.qml:212
+msgid "Several %1 windows are open: press the key in the window you want."
+msgstr ""
+"Plusieurs fenêtres %1 sont ouvertes : appuyez sur la touche dans celle que "
+"vous voulez."
+
+#: package/contents/ui/main.qml:213
+msgid "Not available right now in %1."
+msgstr "Indisponible pour le moment dans %1."
+
+#: package/contents/ui/main.qml:222
+msgid "Same key as: %1"
+msgstr "Même touche que : %1"
+
+#: package/contents/ui/main.qml:238
+msgid "Taken by the desktop shortcut: %1"
+msgstr "Touche déjà prise par le raccourci du bureau : %1"
+
+#: package/contents/ui/main.qml:321
+msgid "Search actions and keys…"
+msgstr "Rechercher une action ou une touche…"
+
+#: package/contents/ui/main.qml:334
+msgid "%1 conflict"
+msgid_plural "%1 conflicts"
+msgstr[0] "%1 conflit"
+msgstr[1] "%1 conflits"
+
+#: package/contents/ui/main.qml:336
+msgid "Keys bound to more than one action. Click to list them."
+msgstr "Touches attribuées à plusieurs actions. Cliquez pour les afficher."
+
+#: package/contents/ui/main.qml:342
+msgid "%1 result"
+msgid_plural "%1 results"
+msgstr[0] "%1 résultat"
+msgstr[1] "%1 résultats"
+
+#: package/contents/ui/main.qml:376
+msgid "Change Shortcut…"
+msgstr "Modifier le raccourci…"
+
+#: package/contents/ui/main.qml:398
+msgid ""
+"%1 does not share its own shortcuts: only the desktop shortcuts are listed."
+msgstr ""
+"%1 ne partage pas ses propres raccourcis : seuls ceux du bureau sont listés."
+
+#: package/contents/ui/main.qml:411
+msgid "Could not read the shortcuts"
+msgstr "Impossible de lire les raccourcis"
+
+#: package/contents/ui/main.qml:412
+msgid "No matching shortcut"
+msgstr "Aucun raccourci correspondant"

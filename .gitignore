@@ -1,0 +1,11 @@
+# Private notes, not published
+CLAUDE.md
+_README.fr-relecture.md
+docs/
+probes/
+
+# Claude Code working folders (any level)
+.claude/
+
+# Build output
+*.plasmoid

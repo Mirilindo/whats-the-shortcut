@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Mirilindo"
+            }
+        ],
+        "BugReportUrl": "https://github.com/Mirilindo/whats-the-shortcut/issues",
+        "Category": "Utilities",
+        "Description": "Shows the keyboard shortcuts of the desktop and of the active application",
+        "Description[fr]": "Affiche les raccourcis clavier du bureau et de l'application active",
+        "Icon": "input-keyboard",
+        "Id": "io.github.mirilindo.whatstheshortcut",
+        "License": "GPL-3.0-or-later",
+        "Name": "What's the Shortcut?",
+        "Version": "0.1",
+        "Website": "https://github.com/Mirilindo/whats-the-shortcut"
+    },
+    "X-Plasma-API-Minimum-Version": "6.4"
+}
