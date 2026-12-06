@@ -457,6 +457,7 @@ PlasmoidItem {
             // under its single item (both seen 06/12).
             PlasmaExtras.Menu {
                 id: rowMenu
+                onStatusChanged: if (status === PlasmaExtras.Menu.Closed) list.menuIndex = -1
                 property bool forApp: false
                 property string component
                 // Copied when the menu opens: if the active app changes before the click
@@ -510,6 +511,7 @@ PlasmoidItem {
                     rowMenu.service = appShortcuts.service
                     rowMenu.configurePath = appShortcuts.configurePath
                     rowMenu.visualParent = from
+                    list.menuIndex = i
                     rowMenu.open(at.x, at.y)
                 }
                 onLeaveUp: search.forceActiveFocus()

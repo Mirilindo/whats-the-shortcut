@@ -22,6 +22,9 @@ ColumnLayout {
     // Row that Enter in the search field would run: highlighted although the focus is in
     // the search field (-1 = none).
     property int defaultIndex: -1
+    // Row whose right-click menu is open (-1 = none): the menu takes the focus and the
+    // hover, so without this the row would lose its highlight while its menu is shown.
+    property int menuIndex: -1
     // Shown when the list is empty.
     property string emptyIcon: "search"
     property string emptyText
@@ -107,7 +110,7 @@ ColumnLayout {
                 required property string blockedTip     // "" = can be run from the list
                 width: ListView.view.width - ListView.view.leftMargin - ListView.view.rightMargin
                 readonly property bool keyboardCurrent: ListView.isCurrentItem && list.activeFocus
-                highlighted: keyboardCurrent || index === column.defaultIndex
+                highlighted: keyboardCurrent || index === column.defaultIndex || index === column.menuIndex
                 hoverEnabled: true
                 onHoveredChanged: if (hovered) list.currentIndex = index
 
