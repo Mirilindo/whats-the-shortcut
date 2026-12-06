@@ -4,6 +4,8 @@ A **KDE Plasma 6** widget that shows a cheat sheet of your keyboard shortcuts: t
 shortcuts and those of the application you are using, in one searchable list. Press its key,
 look up the shortcut, close it.
 
+![The widget opened from Konsole: Konsole's shortcuts first, then the Essentials](screenshots/main-view.png)
+
 It answers the KDE wish [Bug 390067](https://bugs.kde.org/show_bug.cgi?id=390067) "Applet that
 shows keyboard shortcuts". Plasma can already search for a global shortcut in KRunner, but it
 has no overview, and nothing for the shortcuts of the active application.
@@ -61,6 +63,10 @@ has no overview, and nothing for the shortcuts of the active application.
 - Requires **Plasma 6.4 or later**. Tested on Plasma 6.8 (Wayland) only.
 
 ## Install
+
+From the [KDE Store](https://store.kde.org/p/2383676): right-click the desktop or a panel →
+*Add or Manage Widgets…* → *Get New Widgets…* → *Download New Plasma Widgets*, and search for
+"What's the Shortcut".
 
 From the sources:
 
