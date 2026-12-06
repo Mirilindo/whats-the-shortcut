@@ -24,7 +24,9 @@ PlasmoidItem {
 
     // Pin button: keep the popup open when another window gets the focus (then the list
     // follows the active application live, see onLastWindowChanged) and after running an action.
-    readonly property bool pinned: Plasmoid.configuration.pinned
+    // For one opening only: unpinned at every opening (user's choice, 06/12: a pin remembered
+    // from the last time was forgotten, and the popup then did not close on a click elsewhere).
+    property bool pinned: false
     hideOnWindowDeactivate: !pinned
 
     GlobalShortcuts {
@@ -103,7 +105,7 @@ PlasmoidItem {
     onExpandedChanged: {
         if (root.reopening) return
         toggles++
-        if (root.expanded) reloadAll()
+        if (root.expanded) { pinned = false; reloadAll() }
     }
     Component.onCompleted: shortcuts.reload()
     // A widget on the desktop (or the plasmawindowed test window) stays expanded: follow
@@ -404,7 +406,7 @@ PlasmoidItem {
                     display: PlasmaComponents.AbstractButton.IconOnly
                     // Plasma's own button (calendar, clipboard…): same words, same translation.
                     text: i18ndc("plasmashellprivateplugin", "@info:tooltip", "Keep Open")
-                    onToggled: Plasmoid.configuration.pinned = checked
+                    onToggled: root.pinned = checked
                     Keys.onReturnPressed: animateClick()
                     Keys.onEnterPressed: animateClick()
                     PlasmaComponents.ToolTip.text: text

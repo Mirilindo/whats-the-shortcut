@@ -30,8 +30,9 @@ has no overview, and nothing for the shortcuts of the active application.
   component, or the application's own "Configure Keyboard Shortcuts" dialog. The widget does
   not edit shortcuts itself.
 - **Keep Open** (pin button): the popup stays open when you click elsewhere, and follows the
-  active application. Window actions (maximize, close, tile…) then apply to your window, not to
-  the popup, and the popup comes back afterwards (except after the window menu, moving or
+  active application, until you close it (Escape, its key or its icon); it always opens
+  unpinned. Window actions (maximize, close, tile…) then apply to your window, not to the
+  popup, and the popup comes back afterwards (except after the window menu, moving or
   resizing with the mouse, the tile editor and the window shortcut dialog, which need the
   focus).
 - **Some actions cannot be run from the list**: those whose effect is immediate and cannot be
