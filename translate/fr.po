@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: What's the Shortcut? 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 22:03+0100\n"
+"POT-Creation-Date: 2026-12-06 23:35+0100\n"
 "PO-Revision-Date: 2026-12-06 17:45+0100\n"
 "Last-Translator: Mirilindo\n"
 "Language-Team: French\n"
@@ -18,12 +18,12 @@ msgstr ""
 msgid "The KGlobalAccel service did not answer."
 msgstr "Le service KGlobalAccel n'a pas répondu."
 
-#: package/contents/ui/ShortcutList.qml:72
+#: package/contents/ui/ShortcutList.qml:76
 msgctxt "@info label next to the section of the active application"
 msgid "Active Window"
 msgstr "Fenêtre active"
 
-#: package/contents/ui/ShortcutList.qml:113
+#: package/contents/ui/ShortcutList.qml:118
 msgctxt "@info:accessible between two alternative shortcuts"
 msgid "or"
 msgstr "ou"
@@ -65,17 +65,17 @@ msgctxt "@item global shortcut that starts an app"
 msgid "Launch %1"
 msgstr "Lancer %1"
 
-#: package/contents/ui/main.qml:266 package/contents/ui/main.qml:409
+#: package/contents/ui/main.qml:280 package/contents/ui/main.qml:423
 msgctxt "@info search keyword"
 msgid "conflict"
 msgstr "conflit"
 
-#: package/contents/ui/main.qml:275
+#: package/contents/ui/main.qml:289
 msgctxt "@title section of the most useful desktop shortcuts"
 msgid "Essentials"
 msgstr "L'essentiel"
 
-#: package/contents/ui/main.qml:284
+#: package/contents/ui/main.qml:298
 msgid ""
 "Press its key to use it. It cannot be run from here: its effect cannot be "
 "undone."
@@ -83,7 +83,7 @@ msgstr ""
 "Appuyez sur sa touche pour l'utiliser. Impossible de la lancer d'ici : son "
 "effet est irréversible."
 
-#: package/contents/ui/main.qml:285
+#: package/contents/ui/main.qml:299
 msgid ""
 "Press its key in the window to use it. It cannot be run from here: it acts "
 "on what is selected there, which cannot be seen from here."
@@ -91,58 +91,58 @@ msgstr ""
 "Appuyez sur sa touche dans la fenêtre pour l'utiliser. Impossible de la "
 "lancer d'ici : elle porte sur ce qui y est sélectionné, invisible d'ici."
 
-#: package/contents/ui/main.qml:286
+#: package/contents/ui/main.qml:300
 msgid "Several %1 windows are open: press the key in the window you want."
 msgstr ""
 "Plusieurs fenêtres %1 sont ouvertes : appuyez sur la touche dans celle que "
 "vous voulez."
 
-#: package/contents/ui/main.qml:287
+#: package/contents/ui/main.qml:301
 msgid "Not available right now in %1."
 msgstr "Indisponible pour le moment dans %1."
 
-#: package/contents/ui/main.qml:296
+#: package/contents/ui/main.qml:310
 msgid "Same key as: %1"
 msgstr "Même touche que : %1"
 
-#: package/contents/ui/main.qml:312
+#: package/contents/ui/main.qml:326
 msgid "Taken by the desktop shortcut: %1"
 msgstr "Touche déjà prise par le raccourci du bureau : %1"
 
-#: package/contents/ui/main.qml:395
+#: package/contents/ui/main.qml:409
 msgid "Search actions and keys…"
 msgstr "Rechercher une action ou une touche…"
 
-#: package/contents/ui/main.qml:408
+#: package/contents/ui/main.qml:422
 msgid "%1 conflict"
 msgid_plural "%1 conflicts"
 msgstr[0] "%1 conflit"
 msgstr[1] "%1 conflits"
 
-#: package/contents/ui/main.qml:410
+#: package/contents/ui/main.qml:424
 msgid "Keys bound to more than one action. Click to list them."
 msgstr "Touches attribuées à plusieurs actions. Cliquez pour les afficher."
 
-#: package/contents/ui/main.qml:416
+#: package/contents/ui/main.qml:430
 msgid "%1 result"
 msgid_plural "%1 results"
 msgstr[0] "%1 résultat"
 msgstr[1] "%1 résultats"
 
-#: package/contents/ui/main.qml:450
+#: package/contents/ui/main.qml:468
 msgid "Change Shortcut…"
 msgstr "Modifier le raccourci…"
 
-#: package/contents/ui/main.qml:472
+#: package/contents/ui/main.qml:490
 msgid ""
 "%1 does not share its own shortcuts: only the desktop shortcuts are listed."
 msgstr ""
 "%1 ne partage pas ses propres raccourcis : seuls ceux du bureau sont listés."
 
-#: package/contents/ui/main.qml:484
+#: package/contents/ui/main.qml:502
 msgid "Could not read the shortcuts"
 msgstr "Impossible de lire les raccourcis"
 
-#: package/contents/ui/main.qml:485
+#: package/contents/ui/main.qml:503
 msgid "No matching shortcut"
 msgstr "Aucun raccourci correspondant"

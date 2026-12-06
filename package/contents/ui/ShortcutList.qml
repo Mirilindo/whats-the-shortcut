@@ -28,7 +28,7 @@ ColumnLayout {
     property string emptyExplanation
 
     signal activated(int index)          // click or Enter: run the action
-    signal menuRequested(int index)      // right-click or Menu key
+    signal menuRequested(int index, Item from, point at)   // right-click or Menu key; `at` in `from`
     signal leaveUp()                     // Up on the first row: back to the search field
     signal typed(string text)            // a letter typed in the list: for the search field
 
@@ -80,7 +80,8 @@ ColumnLayout {
             }
             Keys.onReturnPressed: if (currentIndex >= 0) column.activated(currentIndex)
             Keys.onEnterPressed: if (currentIndex >= 0) column.activated(currentIndex)
-            Keys.onMenuPressed: if (currentIndex >= 0) column.menuRequested(currentIndex)
+            Keys.onMenuPressed: if (currentIndex >= 0 && currentItem)
+                column.menuRequested(currentIndex, currentItem, Qt.point(Kirigami.Units.gridUnit, currentItem.height))
             Keys.onUpPressed: currentIndex > 0 ? decrementCurrentIndex() : column.leaveUp()
             Keys.onPressed: event => {
                 const rowHeight = currentItem ? currentItem.height : Kirigami.Units.gridUnit * 2
@@ -134,7 +135,7 @@ ColumnLayout {
 
                 TapHandler {
                     acceptedButtons: Qt.RightButton
-                    onTapped: column.menuRequested(row.index)
+                    onTapped: (eventPoint, button) => column.menuRequested(row.index, row, eventPoint.position)
                 }
 
                 contentItem: RowLayout {

@@ -451,7 +451,11 @@ PlasmoidItem {
 
             ListModel { id: shown }
 
-            PlasmaComponents.Menu {
+            // A native menu (its own window, like the desktop's right-click menu), not
+            // PlasmaComponents.Menu: that one is drawn inside the popup, so it stayed open
+            // when the popup closed (and showed up again with it), and left an empty strip
+            // under its single item (both seen 06/12).
+            PlasmaExtras.Menu {
                 id: rowMenu
                 property bool forApp: false
                 property string component
@@ -459,12 +463,12 @@ PlasmoidItem {
                 // (pinned popup), the dialog must still be the one of the row's app.
                 property string service
                 property string configurePath
-                PlasmaComponents.MenuItem {
-                    icon.name: "configure-shortcuts"
+                PlasmaExtras.MenuItem {
+                    icon: "configure-shortcuts"
                     text: i18n("Change Shortcut…")
                     // App row: the app's own "Configure Keyboard Shortcuts…" dialog (if any).
                     enabled: !rowMenu.forApp || rowMenu.configurePath !== ""
-                    onTriggered: {
+                    onClicked: {
                         if (rowMenu.forApp) {
                             const service = rowMenu.service, path = rowMenu.configurePath
                             root.runLater(() => appShortcuts.trigger(service, path))
@@ -499,13 +503,14 @@ PlasmoidItem {
                                            : i18n("No matching shortcut")
                 emptyExplanation: shortcuts.error
                 onActivated: i => full.run(i)
-                onMenuRequested: i => {
+                onMenuRequested: (i, from, at) => {
                     const e = shown.get(i)
                     rowMenu.forApp = e.kind === "app"
                     rowMenu.component = e.component
                     rowMenu.service = appShortcuts.service
                     rowMenu.configurePath = appShortcuts.configurePath
-                    rowMenu.popup()
+                    rowMenu.visualParent = from
+                    rowMenu.open(at.x, at.y)
                 }
                 onLeaveUp: search.forceActiveFocus()
                 onTyped: t => { search.forceActiveFocus(); search.insert(search.cursorPosition, t) }
