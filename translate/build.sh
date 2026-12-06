@@ -16,7 +16,7 @@ DOMAIN="plasma_applet_$ID"
 xgettext --from-code=UTF-8 -L JavaScript --sort-by-file \
     -ki18n:1 -ki18nc:1c,2 -ki18np:1,2 -ki18ncp:1c,2,3 \
     --package-name="What's the Shortcut?" --package-version="$(sed -n 's/.*"Version": "\(.*\)".*/\1/p' package/metadata.json)" \
-    -o translate/template.pot $(grep -rlE 'i18nc?p?\(' package/contents/ui | sort)
+    -o translate/template.pot $(grep -rlE --exclude-dir=.claude 'i18nc?p?\(' package/contents/ui | sort)
 # Only the files that call i18n: xgettext's parser trips on some regex literals
 # (AppShortcuts.qml once warned "unterminated string literal" on /<node name="…"/).
 echo "Template: $(( $(grep -c '^msgid "' translate/template.pot) - 1 )) texts"

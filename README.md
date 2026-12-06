@@ -96,4 +96,5 @@ and new languages are welcome as issues or pull requests.
 
 Mirilindo — <https://github.com/Mirilindo>
 
-> Developed with the assistance of Claude (Anthropic).
+> Written with Claude (AI), which wrote most of the code; I tested every feature on my own
+> desktop and decided what the widget does.

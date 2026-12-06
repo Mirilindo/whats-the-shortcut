@@ -3,7 +3,7 @@
 
 // The list of shortcuts, with its empty and loading states.
 // Model roles used here: name, keysText (alternatives separated by "\n"), conflictTip
-// ("" = no conflict), blockedTip ("" = can be run), section (optional). Other roles stay
+// ("" = no conflict), blockedTip ("" = can be run), section. Other roles stay
 // available via model.get(i).
 import QtQuick
 import QtQuick.Layouts
@@ -16,8 +16,6 @@ ColumnLayout {
 
     property alias model: list.model
     property alias currentIndex: list.currentIndex
-    readonly property alias count: list.count
-    property bool sectioned: false
     property bool loading: false
     // Section of the active application: its header gets an "Active Window" label.
     property string activeSection: ""
@@ -60,7 +58,7 @@ ColumnLayout {
             activeFocusOnTab: true
             leftMargin: Kirigami.Units.largeSpacing
             rightMargin: Kirigami.Units.largeSpacing
-            section.property: column.sectioned ? "section" : ""
+            section.property: "section"
             section.criteria: ViewSection.FullString
             // Headers scroll with the rows, as in Plasma's own lists. Not sticky: a sticky header
             // needs an opaque background, which clashes with the translucent popup (tried 06/12).

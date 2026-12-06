@@ -19,8 +19,9 @@ Item {
     id: source
     visible: false
 
-    // [{ path, componentName, section, action, name, keys: ["Meta+Tab", …] }], only actions
-    // with keys, sorted by section. `path` is the D-Bus object path from allComponents(): it is
+    // [{ path, component, componentName, section, rank, action, name, keys: ["Meta+Tab", …],
+    // conflicts, blocked, pinnedBehaviour }], only actions with keys, sorted by rank, then
+    // section, then name. `path` is the D-Bus object path from allComponents(): it is
     // NOT "/component/" + the component's unique name (dots become "_": org.kde.dolphin.desktop
     // -> org_kde_dolphin_desktop).
     property var entries: []

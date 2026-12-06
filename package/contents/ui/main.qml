@@ -61,12 +61,24 @@ PlasmoidItem {
     // as the active task either, but is excluded anyway.
     readonly property var ownAppIds: ["org.kde.plasmashell", "org.kde.plasmawindowed", "plasmawindowed"]
 
+    TaskManager.VirtualDesktopInfo { id: desktops }
     TaskManager.TasksModel {
         id: tasks
         groupMode: TaskManager.TasksModel.GroupDisabled
         onActiveTaskChanged: { root.rememberActive(); root.runIfTargetActive() }
         // Filled about one second after creation: take the active window once it is there.
-        onCountChanged: if (root.lastPid === 0) root.rememberActive()
+        // Afterwards, a window was opened or closed: forget the remembered one if it is gone.
+        onCountChanged: root.lastPid === 0 ? root.rememberActive() : root.forgetClosedWindow()
+    }
+    // The remembered window was closed (e.g. "Close Window" on the last Kate window): KWin may
+    // then activate no window at all, so nothing else would replace it, and its section would
+    // stay at the top of the list with actions sent to a window that no longer exists.
+    function forgetClosedWindow() {
+        if (lastWindow === "" || taskOfWindow(lastWindow)) return
+        lastPid = 0
+        lastAppId = ""
+        lastAppName = ""
+        lastWindow = ""                  // onLastWindowChanged reloads an open list
     }
     function rememberActive() {
         const idx = tasks.activeTask
@@ -109,7 +121,8 @@ PlasmoidItem {
     }
     Component.onCompleted: shortcuts.reload()
     // A widget on the desktop (or the plasmawindowed test window) stays expanded: follow
-    // the active application live.
+    // the active application live. (A pinned popup hidden for a window action reloads when it
+    // comes back: see reopenTimer.)
     onLastWindowChanged: if (root.expanded) { scrollPending = true; loadApp() }
 
     // ===== Actions =====
@@ -165,11 +178,24 @@ PlasmoidItem {
         if (pending) { const fn = pending; pending = null; fn() }
         if (reopenAfter) { reopenAfter = false; reopenTimer.restart() }
     }
+    // Nothing is run, but a pinned popup still comes back: it must not seem to vanish.
     function dropPending(why) {
         console.warn("What's the Shortcut?: window action not run:", why)
         waitingFor = ""
+        activationTimeout.stop()
         pending = null
-        reopenAfter = false
+        if (reopenAfter) { reopenAfter = false; reopenTimer.restart() }
+    }
+    // A window the user can see: not minimized, on the current virtual desktop. Activating
+    // any other one would switch desktop or unminimize it, to act on a window out of sight
+    // (e.g. "Close Window" opened from an empty desktop).
+    function isVisibleWindow(idx) {
+        if (tasks.data(idx, TaskManager.AbstractTasksModel.IsMinimized)) return false
+        if (tasks.data(idx, TaskManager.AbstractTasksModel.IsOnAllVirtualDesktops)) return true
+        const onDesktops = tasks.data(idx, TaskManager.AbstractTasksModel.VirtualDesktops) || []
+        for (let i = 0; i < onDesktops.length; ++i)
+            if (String(onDesktops[i]) === String(desktops.currentDesktop)) return true
+        return false
     }
     // Called on every change of the active window: runs the waiting action once its
     // window is active.
@@ -186,6 +212,7 @@ PlasmoidItem {
             const idx = root.taskOfWindow(root.targetWindow)
             // The window is gone: better do nothing than act on another one.
             if (!idx) { root.dropPending("the window is closed"); return }
+            if (!root.isVisibleWindow(idx)) { root.dropPending("the window is minimized or on another desktop"); return }
             root.waitingFor = root.targetWindow
             activationTimeout.restart()
             tasks.requestActivate(idx)
@@ -201,9 +228,13 @@ PlasmoidItem {
         interval: 300              // let KWin finish the action on the user's window
         onTriggered: {
             if (!root.pinned || root.toggles !== root.togglesAtRun) return
+            root.forgetClosedWindow()
             root.reopening = true  // keep the search text and the scroll position
             root.expanded = true
             root.reopening = false
+            // "Close Window", "Window to Desktop 2"…: the active window changed while the
+            // popup was hidden; show the new one's section, not the old one's.
+            if (root.lastWindow !== root.targetWindow) { root.scrollPending = true; root.loadApp() }
         }
     }
 
@@ -460,7 +491,6 @@ PlasmoidItem {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 model: shown
-                sectioned: true
                 loading: shortcuts.loading
                 activeSection: full.appSection
                 defaultIndex: search.activeFocus && search.text !== "" && shown.count > 0 ? 0 : -1
