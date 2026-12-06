@@ -9,3 +9,6 @@ probes/
 
 # Build output
 *.plasmoid
+
+# Logo drafts (the chosen one is logo/whats-the-shortcut-logo.*)
+logo/propositions-*/

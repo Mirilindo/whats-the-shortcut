@@ -48,11 +48,15 @@ ColumnLayout {
     PlasmaComponents.ScrollView {
         Layout.fillWidth: true
         Layout.fillHeight: true
+        // Vertical only, as Plasma's own lists: a horizontal scroll bar showed up (seen 06/12).
+        // A long action name is elided instead (full name in the row's tooltip).
+        PlasmaComponents.ScrollBar.horizontal.policy: PlasmaComponents.ScrollBar.AlwaysOff
 
         ListView {
             id: list
             clip: true
             keyNavigationWraps: false
+            flickableDirection: Flickable.VerticalFlick
             highlightMoveDuration: 0
             currentIndex: -1
             activeFocusOnTab: true
