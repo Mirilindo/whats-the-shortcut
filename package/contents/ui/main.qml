@@ -62,7 +62,7 @@ PlasmoidItem {
     TaskManager.TasksModel {
         id: tasks
         groupMode: TaskManager.TasksModel.GroupDisabled
-        onActiveTaskChanged: root.rememberActive()
+        onActiveTaskChanged: { root.rememberActive(); root.runIfTargetActive() }
         // Filled about one second after creation: take the active window once it is there.
         onCountChanged: if (root.lastPid === 0) root.rememberActive()
     }
@@ -123,21 +123,76 @@ PlasmoidItem {
     // popup closed (or opened) by the user meanwhile is left as the user put it.
     property int toggles: 0
     property int togglesAtRun: 0
+    // Window actions (maximize, close, tile…) act on KWin's active window. When the popup
+    // closes, KWin gives the focus back to a window of the screen under the mouse, which is
+    // not always the user's window (seen 06/12: Kate selected on screen 2, popup on screen 1,
+    // "Minimize Window" minimized the Kate of screen 1). So the remembered window is made
+    // active first, and the action waits until KWin says it is.
+    property bool pendingWindowAction: false
+    property string waitingFor: ""       // WinIdList of the window being activated, "" = none
+    // The user's window, taken at the click: lastWindow follows the active window, and KWin
+    // activates another one as soon as the popup closes (that is the very bug).
+    property string targetWindow: ""
     function runLater(fn, behaviour) {
         pending = fn
         const windowAction = behaviour === "reopen" || behaviour === "hide"
+        pendingWindowAction = windowAction
+        targetWindow = lastWindow
+        waitingFor = ""                  // a new click replaces an action still waiting
+        activationTimeout.stop()
         reopenAfter = root.pinned && behaviour === "reopen"
         if (!root.pinned || windowAction) root.expanded = false
         togglesAtRun = toggles
         runTimer.restart()
     }
+    function taskOfWindow(winIds) {
+        for (let row = 0; row < tasks.count; ++row) {
+            const idx = tasks.index(row, 0)
+            if (String(tasks.data(idx, TaskManager.AbstractTasksModel.WinIdList) || "") === winIds)
+                return idx
+        }
+        return null
+    }
+    function activeWindow() {
+        const idx = tasks.activeTask
+        return idx && idx.row >= 0 ? String(tasks.data(idx, TaskManager.AbstractTasksModel.WinIdList) || "") : ""
+    }
+    function runPending() {
+        waitingFor = ""
+        activationTimeout.stop()
+        if (pending) { const fn = pending; pending = null; fn() }
+        if (reopenAfter) { reopenAfter = false; reopenTimer.restart() }
+    }
+    function dropPending(why) {
+        console.warn("What's the Shortcut?: window action not run:", why)
+        waitingFor = ""
+        pending = null
+        reopenAfter = false
+    }
+    // Called on every change of the active window: runs the waiting action once its
+    // window is active.
+    function runIfTargetActive() {
+        if (waitingFor !== "" && activeWindow() === waitingFor) runPending()
+    }
     Timer {
         id: runTimer
         interval: 250
         onTriggered: {
-            if (root.pending) { const fn = root.pending; root.pending = null; fn() }
-            if (root.reopenAfter) { root.reopenAfter = false; reopenTimer.restart() }
+            // No remembered window (test window just opened): run as before.
+            if (!root.pendingWindowAction || root.targetWindow === "") { root.runPending(); return }
+            if (root.activeWindow() === root.targetWindow) { root.runPending(); return }
+            const idx = root.taskOfWindow(root.targetWindow)
+            // The window is gone: better do nothing than act on another one.
+            if (!idx) { root.dropPending("the window is closed"); return }
+            root.waitingFor = root.targetWindow
+            activationTimeout.restart()
+            tasks.requestActivate(idx)
         }
+    }
+    Timer {
+        id: activationTimeout
+        interval: 500
+        onTriggered: if (root.waitingFor !== "") root.dropPending("the window could not be activated")
     }
     Timer {
         id: reopenTimer
