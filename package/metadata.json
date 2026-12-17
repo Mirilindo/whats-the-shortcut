@@ -14,7 +14,7 @@
         "Id": "io.github.mirilindo.whatstheshortcut",
         "License": "GPL-3.0-or-later",
         "Name": "What's the Shortcut?",
-        "Version": "0.1",
+        "Version": "0.2",
         "Website": "https://github.com/Mirilindo/whats-the-shortcut"
     },
     "X-Plasma-API-Minimum-Version": "6.4"

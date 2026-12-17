@@ -14,8 +14,8 @@ has no overview, and nothing for the shortcuts of the active application.
 
 - **One list for everything**: the desktop shortcuts (KWin, Plasma, Spectacle, media keys…)
   and the shortcuts of the active window's application. The section of the application you
-  were using comes first, marked "Active Window". If it does not share its shortcuts, the
-  widget says so.
+  were using comes first, marked "Active Window". If it does not share its shortcuts, or does
+  not answer (a frozen application, given up after 5 seconds), the widget says so.
 - **Essentials**: a short section with the shortcuts that matter most when you start with
   Plasma (launcher, KRunner, switching windows, overview, tiling, clipboard, screenshot, lock).
   The widget picks the actions; their keys are read from your settings, so they stay right if
@@ -24,7 +24,9 @@ has no overview, and nothing for the shortcuts of the active application.
   tiling, moving a window to another desktop or screen, overview and effects, zoom. KWin gives
   them as one flat list of about 170 actions.
 - **Search** by action name, application or key (`meta`, `ctrl+f3`…).
-- **Click a row, or press Enter, to run the action**, as if you had pressed its key.
+- **Click a row, or press Enter, to run the action**, as if you had pressed its key. Window
+  actions (maximize, close, tile…) act on the window you were in; if it was closed, minimized
+  or is on another desktop, nothing is run rather than acting on another window.
 - **Conflicts**: a key bound to more than one action gets a ⚠ with the details in its tooltip,
   also when an application's key is already taken by a desktop shortcut. The "N conflicts"
   button lists them all.
