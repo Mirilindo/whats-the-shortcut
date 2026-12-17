@@ -51,6 +51,13 @@ var INTERACTIVE = [
     "Setup Window Shortcut",
 ];
 
+// Actions of those themes that act on the screen, not on a window. When no window is
+// remembered, main.qml drops a window action (it would hit whatever window KWin activates);
+// these still run. Checked on KWin's 168 actions (2026-12-17): the only one.
+var NO_WINDOW_NEEDED = [
+    "Edit Tiles",
+];
+
 function isBlocked(component, action) {
     return BLOCKED.indexOf(component + "|" + action) !== -1;
 }
@@ -66,7 +73,14 @@ function pinnedBehaviour(component, action, group) {
     return INTERACTIVE.indexOf(action) !== -1 ? "hide" : "reopen";
 }
 
+// True for an action that acts on the user's window (see NO_WINDOW_NEEDED).
+function needsWindow(component, action, group) {
+    return pinnedBehaviour(component, action, group) !== "none"
+        && NO_WINDOW_NEEDED.indexOf(action) === -1;
+}
+
 if (typeof module !== "undefined")
     module.exports = { BLOCKED: BLOCKED, APP_BLOCKED: APP_BLOCKED, WINDOW_GROUPS: WINDOW_GROUPS,
-                       INTERACTIVE: INTERACTIVE, isBlocked: isBlocked, isAppBlocked: isAppBlocked,
-                       pinnedBehaviour: pinnedBehaviour };
+                       INTERACTIVE: INTERACTIVE, NO_WINDOW_NEEDED: NO_WINDOW_NEEDED,
+                       isBlocked: isBlocked, isAppBlocked: isAppBlocked,
+                       pinnedBehaviour: pinnedBehaviour, needsWindow: needsWindow };

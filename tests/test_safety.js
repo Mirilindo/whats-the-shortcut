@@ -54,5 +54,20 @@ check("volume", pb("kmix", "increase_volume"), "none");
 for (const a of s.INTERACTIVE)
     check(`interactive action in a window group: ${a}`, s.WINDOW_GROUPS.includes(g.groupOf(a)), true);
 
+// needsWindow: a window action is dropped when no window is remembered, except those that act
+// on the screen (Edit Tiles still opened then in 0.1; review 8, 2026-12-17).
+const nw = (c, a) => s.needsWindow(c, a, g.groupOf(a));
+check("needsWindow Maximize", nw("kwin", "Window Maximize"), true);
+check("needsWindow Close", nw("kwin", "Window Close"), true);
+check("needsWindow Quick Tile", nw("kwin", "Window Quick Tile Left"), true);
+check("needsWindow to Desktop 2", nw("kwin", "Window to Desktop 2"), true);
+check("needsWindow Window Menu", nw("kwin", "Window Operations Menu"), true);
+check("needsWindow Edit Tiles", nw("kwin", "Edit Tiles"), false);
+check("needsWindow Overview", nw("kwin", "Overview"), false);
+check("needsWindow volume", nw("kmix", "increase_volume"), false);
+// Every NO_WINDOW_NEEDED action is in a window group (else listing it changes nothing).
+for (const a of s.NO_WINDOW_NEEDED)
+    check(`no-window action in a window group: ${a}`, s.WINDOW_GROUPS.includes(g.groupOf(a)), true);
+
 console.log(failed ? `${failed} failure(s)` : "OK: all cases");
 process.exit(failed ? 1 : 0);

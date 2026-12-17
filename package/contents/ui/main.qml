@@ -145,10 +145,14 @@ PlasmoidItem {
     // activates another one as soon as the popup closes (that is the very bug).
     property string targetWindow: ""
     property int targetPid: 0
-    function runLater(fn, behaviour) {
+    // False for a window-theme action that acts on the screen (Edit Tiles, safety.js): it
+    // still runs when no window is remembered.
+    property bool pendingNeedsWindow: true
+    function runLater(fn, behaviour, needsWindow) {
         pending = fn
         const windowAction = behaviour === "reopen" || behaviour === "hide"
         pendingWindowAction = windowAction
+        pendingNeedsWindow = needsWindow !== false
         targetWindow = lastWindow
         targetPid = lastPid
         waitingFor = ""                  // a new click replaces an action still waiting
@@ -214,8 +218,13 @@ PlasmoidItem {
         onTriggered: {
             if (!root.pendingWindowAction) { root.runPending(); return }
             // No remembered window (its last one was closed, test window just opened): the
-            // action would hit whatever window KWin activates when the popup closes.
-            if (root.targetWindow === "") { root.dropPending("no window remembered"); return }
+            // action would hit whatever window KWin activates when the popup closes. An
+            // action on the screen (Edit Tiles) runs anyway, as before.
+            if (root.targetWindow === "") {
+                if (root.pendingNeedsWindow) root.dropPending("no window remembered")
+                else root.runPending()
+                return
+            }
             if (root.isTargetActive()) { root.runPending(); return }
             const idx = root.taskOfWindow(root.targetWindow, root.targetPid)
             // The window is gone: better do nothing than act on another one.
@@ -319,7 +328,7 @@ PlasmoidItem {
                               hay: e.componentName, path: e.path, actionId: e.action,
                               component: e.component, service: "",
                               blockedTip: e.blocked ? irreversible : "",
-                              pinnedBehaviour: e.pinnedBehaviour }
+                              pinnedBehaviour: e.pinnedBehaviour, needsWindow: e.needsWindow }
                 rows.push(row)
                 // Essentials: the same row again, at the top (a summary, hence a copy).
                 const order = Essentials.essentialIndex(e.component, e.action)
@@ -338,7 +347,7 @@ PlasmoidItem {
                                       : appShortcuts.ambiguous ? severalWindows
                                       : !e.enabled ? unavailable : "",
                             // Triggered over D-Bus in the app: the focus does not matter.
-                            pinnedBehaviour: "none" })
+                            pinnedBehaviour: "none", needsWindow: false })
             }
             // In the app's section, its desktop shortcuts ("Launch Dolphin") come first, then
             // the window's; Essentials keep their own order; the rest by name.
@@ -359,7 +368,8 @@ PlasmoidItem {
                                keysText: r.keys.join("\n"), conflictTip: r.tip,
                                blockedTip: r.blockedTip,
                                path: r.path, actionId: r.actionId, component: r.component,
-                               service: r.service, pinnedBehaviour: r.pinnedBehaviour })
+                               service: r.service, pinnedBehaviour: r.pinnedBehaviour,
+                               needsWindow: r.needsWindow })
             }
             conflictCount = count
             appSection = appTitle
@@ -405,7 +415,7 @@ PlasmoidItem {
             const kind = e.kind, path = e.path, actionId = e.actionId, service = e.service
             root.runLater(() => kind === "app" ? appShortcuts.trigger(service, path)
                                                : shortcuts.invoke(path, actionId),
-                          e.pinnedBehaviour)
+                          e.pinnedBehaviour, e.needsWindow)
         }
 
         header: PlasmaExtras.PlasmoidHeading {

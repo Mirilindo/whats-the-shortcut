@@ -21,7 +21,7 @@ Item {
     visible: false
 
     // [{ path, component, componentName, section, rank, action, name, keys: ["Meta+Tab", …],
-    // conflicts, blocked, pinnedBehaviour }], only actions with keys, sorted by rank, then
+    // conflicts, blocked, pinnedBehaviour, needsWindow }], only actions with keys, sorted by rank, then
     // section, then name. `path` is the D-Bus object path from allComponents(): it is
     // NOT "/component/" + the component's unique name (dots become "_": org.kde.dolphin.desktop
     // -> org_kde_dolphin_desktop).
@@ -154,7 +154,8 @@ Item {
                                 conflicts: [],
                                 // See safety.js: no click-to-run; what to do when pinned.
                                 blocked: Safety.isBlocked(String(i[2]), action),
-                                pinnedBehaviour: Safety.pinnedBehaviour(String(i[2]), action, group)
+                                pinnedBehaviour: Safety.pinnedBehaviour(String(i[2]), action, group),
+                                needsWindow: Safety.needsWindow(String(i[2]), action, group)
                             })
                         }
                     } catch (e) {

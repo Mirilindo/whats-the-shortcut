@@ -135,7 +135,7 @@ function setup(options) {
     check("throw in done: next answered", got.slice(2), ["after:2"]);
 }
 
-// Cases below: proposed by review 7 (docs/reviews/7-file-dbus-nom-unique.md, 17/12).
+// Cases below: proposed by a review of the queue (2026-12-17).
 
 // 1. A late error for a call already given up is not logged again (Qt's own 25 s timeout).
 {
