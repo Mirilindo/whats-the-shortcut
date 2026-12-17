@@ -28,7 +28,8 @@ Item {
     // hit the other window, so main.qml shows the rows without running them.
     property bool ambiguous: false
     property bool loading: false
-    // D-Bus name of the application, "" when it publishes nothing (GTK app, Firefox…).
+    // Unique D-Bus name of the application's connection (":1.42", see pinOwner), "" when it
+    // publishes nothing (GTK app, Firefox…).
     property string service: ""
     // Object path of the app's own "Configure Keyboard Shortcuts…" action, "" if none.
     property string configurePath: ""
@@ -114,9 +115,9 @@ Item {
         const gen = generation
         call("org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus", "ListNames", null, names => {
             if (gen !== source.generation) return
-            // KDE apps register "org.kde.<app>-<pid>": try that first, it needs no extra call.
+            // KDE apps register "org.kde.<app>-<pid>": try that first, no need to ask every name.
             const direct = (names || []).find(n => n.startsWith("org.kde.") && n.endsWith("-" + pid))
-            if (direct) { source.readService(String(direct), gen); return }
+            if (direct) { source.pinOwner(String(direct), pid, gen); return }
             // Otherwise (e.g. "org.kde.kwalletmanager", no pid), ask each org.kde.* name its pid,
             // until one matches: the questions not sent yet are then dropped (`wanted`).
             const candidates = (names || []).filter(n => n.startsWith("org.kde."))
@@ -126,9 +127,34 @@ Item {
                 call("org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus",
                      "GetConnectionUnixProcessID", [new DBus.string(n)], owner => {
                     if (gen !== source.generation || found) return
-                    if (Number(owner) === Number(pid)) { found = true; source.readService(String(n), gen) }
+                    if (Number(owner) === Number(pid)) { found = true; source.pinOwner(String(n), pid, gen) }
                     else if (--pending === 0) source.loading = false
                 }, () => !found)
+        })
+    }
+
+    // Reads and runs the actions through the UNIQUE name of the connection that owns `name`
+    // (":1.42"), checked to belong to `pid`. A well-known name, above all one without a pid
+    // ("org.kde.kwalletmanager"), can pass to another process once the app has quit;
+    // a unique name is never given again on the bus: trigger() then fails instead of
+    // reaching another process (checked: "The name is not activatable" after quitting).
+    // Idea from the fork Me-Maped/whats-the-shortcut (readOwner), written again here.
+    function pinOwner(name, pid, gen) {
+        const bus = (member, arg, done) =>
+            call("org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus",
+                 member, [new DBus.string(arg)], done)
+        bus("GetNameOwner", name, unique => {
+            if (gen !== source.generation) return
+            if (!unique) { source.loading = false; return }
+            bus("GetConnectionUnixProcessID", String(unique), owner => {
+                if (gen !== source.generation) return
+                if (Number(owner) !== Number(pid)) {
+                    console.warn("whatstheshortcut:", name, "belongs to pid", owner, "not", pid)
+                    source.loading = false
+                    return
+                }
+                source.readService(String(unique), gen)
+            })
         })
     }
 
