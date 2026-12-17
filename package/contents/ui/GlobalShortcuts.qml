@@ -11,6 +11,7 @@
 import QtQuick
 import org.kde.kquickcontrols as KQC
 import org.kde.plasma.workspace.dbus as DBus
+import "dbusqueue.js" as DBusQueue
 import "kwingroups.js" as KWinGroups
 import "safety.js" as Safety
 import "sorting.js" as Sorting
@@ -50,24 +51,42 @@ Item {
         return v
     }
 
-    // A failed call gives done(null) and a warning in the journal. It does NOT set `error`:
-    // only the failure of the whole list does (reload), else one broken component or one
-    // failed invoke() would show "Could not read the shortcuts" over a list that is fine.
-    // An exception in `done` is caught here: asyncCall swallows it (plasma-workspace
-    // dbusconnection.cpp), which would leave `loading` true forever.
-    function call(path, iface, member, args, done) {
+    function dbusMessage(path, iface, member, args) {
         const msg = { service: "org.kde.kglobalaccel", path: path, iface: iface, member: member }
         if (args) msg.arguments = args
-        const safeDone = value => {
-            try { done(value) } catch (e) { source.fail(String(e)) }
-        }
+        return msg
+    }
+    function send(msg, onReply, onError) {
         DBus.SessionBus.asyncCall(msg,
-            reply => safeDone(source.unwrap(reply.value)),
-            reply => {
-                console.warn("whatstheshortcut:", path, member,
-                             reply.error ? reply.error.message : "D-Bus error")
-                safeDone(null)
-            })
+            reply => onReply(source.unwrap(reply.value)),
+            reply => onError(reply.error ? reply.error.message : "D-Bus error"))
+    }
+
+    // Reading calls go through a queue (dbusqueue.js): at most 4 at a time, each given up
+    // after 5 s (instead of Qt's default 25 s) when KGlobalAccel does not answer.
+    readonly property var queue: DBusQueue.createQueue({
+        limit: 4,
+        timeout: 5000,
+        send: source.send,
+        warn: m => console.warn("whatstheshortcut:", m),
+        onActive: () => { queueTimer.running = true }
+    })
+    Timer {
+        id: queueTimer
+        interval: 500
+        repeat: true
+        onTriggered: running = source.queue.tick()
+    }
+
+    // A failed call (or one without an answer) gives done(null) and a warning in the
+    // journal. It does NOT set `error`: only the failure of the whole list does (reload),
+    // else one broken component would show "Could not read the shortcuts" over a list that
+    // is fine. An exception in `done` is caught here: asyncCall swallows it (plasma-workspace
+    // dbusconnection.cpp), which would leave `loading` true forever.
+    function call(path, iface, member, args, done) {
+        queue.call(dbusMessage(path, iface, member, args), value => {
+            try { done(value) } catch (e) { source.fail(String(e)) }
+        })
     }
 
     // The list could not be read: show why, and stop loading (else the next reload() is
@@ -77,12 +96,14 @@ Item {
         error = message
         entries = []
         loading = false
+        queue.cancel()              // the other answers of this reading must not refill the list
     }
 
     function reload() {
         if (loading) return
         loading = true
         error = ""
+        queue.cancel()              // forgets a service that timed out last time
         try {
             readAll()
         } catch (e) {
@@ -176,9 +197,12 @@ Item {
         conflictCount = count
     }
 
-    // Runs the action, as if its shortcut had been pressed.
+    // Runs the action, as if its shortcut had been pressed. Sent at once, not queued
+    // behind a reading.
     function invoke(path, action) {
-        call(path, "org.kde.kglobalaccel.Component", "invokeShortcut",
-             [new DBus.string(action)], () => {})
+        send(dbusMessage(path, "org.kde.kglobalaccel.Component", "invokeShortcut",
+                          [new DBus.string(action)]),
+             () => {},
+             m => console.warn("whatstheshortcut:", path, "invokeShortcut", m))
     }
 }

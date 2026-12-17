@@ -11,6 +11,7 @@
 import QtQuick
 import org.kde.kquickcontrols as KQC
 import org.kde.plasma.workspace.dbus as DBus
+import "dbusqueue.js" as DBusQueue
 import "safety.js" as Safety
 import "sorting.js" as Sorting
 
@@ -50,25 +51,43 @@ Item {
         return v
     }
 
-    // An exception in `done` would be swallowed by asyncCall and leave `loading` true:
-    // give up this load instead (the desktop shortcuts stay).
-    function call(service, path, iface, member, args, done) {
+    function send(msg, onReply, onError) {
+        DBus.SessionBus.asyncCall(msg,
+            reply => onReply(source.unwrap(reply.value)),
+            reply => onError(reply.error ? reply.error.message : "D-Bus error"))
+    }
+
+    // Reading calls go through a queue (dbusqueue.js): at most 8 at a time (there is one
+    // call per action, Dolphin: 131), each given up after 5 s. A frozen app thus ends its
+    // load with what was read after 5 s, instead of Qt's default 25 s.
+    readonly property var queue: DBusQueue.createQueue({
+        limit: 8,
+        timeout: 5000,
+        send: source.send,
+        warn: m => console.warn("whatstheshortcut:", m),
+        onActive: () => { queueTimer.running = true }
+    })
+    Timer {
+        id: queueTimer
+        interval: 500
+        repeat: true
+        onTriggered: running = source.queue.tick()
+    }
+
+    // done(null) on error or without an answer (warning in the journal). An exception in
+    // `done` would be swallowed by asyncCall and leave `loading` true: give up this load
+    // instead (the desktop shortcuts stay). wanted: see dbusqueue.js.
+    function call(service, path, iface, member, args, done, wanted) {
         const msg = { service: service, path: path, iface: iface, member: member }
         if (args) msg.arguments = args
-        const safeDone = value => {
+        queue.call(msg, value => {
             try { done(value) } catch (e) {
                 console.warn("whatstheshortcut:", service, path, member, e)
                 source.generation++
                 source.loading = false
+                source.queue.cancel()
             }
-        }
-        DBus.SessionBus.asyncCall(msg,
-            reply => safeDone(source.unwrap(reply.value)),
-            reply => {
-                console.warn("whatstheshortcut:", service, path, member,
-                             reply.error ? reply.error.message : "D-Bus error")
-                safeDone(null)
-            })
+        }, wanted)
     }
 
     // "&Configure Dolphin…" -> "Configure Dolphin…" ("&&" is a literal "&").
@@ -81,6 +100,7 @@ Item {
     property string windowTitle: ""
     function load(pid, windowTitle) {
         generation++
+        queue.cancel()             // the calls of the previous load: not sent any more
         source.windowTitle = windowTitle || ""
         ambiguous = false
         // `loading` goes true BEFORE the entries are emptied: whoever reacts to the empty
@@ -97,17 +117,18 @@ Item {
             // KDE apps register "org.kde.<app>-<pid>": try that first, it needs no extra call.
             const direct = (names || []).find(n => n.startsWith("org.kde.") && n.endsWith("-" + pid))
             if (direct) { source.readService(String(direct), gen); return }
-            // Otherwise (e.g. "org.kde.kwalletmanager", no pid), ask each org.kde.* name its pid.
+            // Otherwise (e.g. "org.kde.kwalletmanager", no pid), ask each org.kde.* name its pid,
+            // until one matches: the questions not sent yet are then dropped (`wanted`).
             const candidates = (names || []).filter(n => n.startsWith("org.kde."))
             let pending = candidates.length, found = false
             if (pending === 0) { source.loading = false; return }
             for (const n of candidates)
                 call("org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus",
                      "GetConnectionUnixProcessID", [new DBus.string(n)], owner => {
-                    if (gen !== source.generation) return
-                    if (!found && Number(owner) === Number(pid)) { found = true; source.readService(String(n), gen) }
-                    if (--pending === 0 && !found) source.loading = false
-                })
+                    if (gen !== source.generation || found) return
+                    if (Number(owner) === Number(pid)) { found = true; source.readService(String(n), gen) }
+                    else if (--pending === 0) source.loading = false
+                }, () => !found)
         })
     }
 
@@ -197,8 +218,11 @@ Item {
         }
     }
 
-    // Runs the action in the application, as if chosen from its menu.
+    // Runs the action in the application, as if chosen from its menu. Sent at once, not
+    // queued behind a reading.
     function trigger(service, path) {
-        call(service, path, "org.qtproject.Qt.QAction", "trigger", null, () => {})
+        send({ service: service, path: path, iface: "org.qtproject.Qt.QAction", member: "trigger" },
+             () => {},
+             m => console.warn("whatstheshortcut:", service, path, "trigger", m))
     }
 }
