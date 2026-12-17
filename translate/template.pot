@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: What's the Shortcut? 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 23:50+0100\n"
+"POT-Creation-Date: 2026-12-17 20:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: package/contents/ui/GlobalShortcuts.qml:95
+#: package/contents/ui/GlobalShortcuts.qml:116
 msgid "The KGlobalAccel service did not answer."
 msgstr ""
 
@@ -131,15 +131,19 @@ msgstr[1] ""
 msgid "Change Shortcut…"
 msgstr ""
 
-#: package/contents/ui/main.qml:491
+#: package/contents/ui/main.qml:496
+msgid "%1 did not answer in time: its own shortcuts may be missing."
+msgstr ""
+
+#: package/contents/ui/main.qml:497
 msgid ""
 "%1 does not share its own shortcuts: only the desktop shortcuts are listed."
 msgstr ""
 
-#: package/contents/ui/main.qml:503
+#: package/contents/ui/main.qml:509
 msgid "Could not read the shortcuts"
 msgstr ""
 
-#: package/contents/ui/main.qml:504
+#: package/contents/ui/main.qml:510
 msgid "No matching shortcut"
 msgstr ""

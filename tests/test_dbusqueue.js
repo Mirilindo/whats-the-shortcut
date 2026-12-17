@@ -135,5 +135,150 @@ function setup(options) {
     check("throw in done: next answered", got.slice(2), ["after:2"]);
 }
 
+// Cases below: proposed by review 7 (docs/reviews/7-file-dbus-nom-unique.md, 17/12).
+
+// 1. A late error for a call already given up is not logged again (Qt's own 25 s timeout).
+{
+    const bus = setup({ limit: 1, timeout: 100 });
+    bus.queue.call(bus.msg(), () => {});
+    bus.clock = 100; bus.queue.tick();
+    bus.sent[0].err("Did not receive a reply");
+    check("late error: logged once (the timeout)", bus.warnings, ["org.kde.app /p Get: no answer after 100 ms"]);
+    bus.queue.call(bus.msg("org.kde.b"), () => {});
+    bus.queue.cancel();
+    bus.sent[1].err("Did not receive a reply");
+    check("late error after cancel: not logged", bus.warnings.length, 1);
+}
+
+// 2. A done() that throws in the "dead service" branch does not leave the others waiting.
+{
+    const bus = setup({ limit: 1, timeout: 100 });
+    const got = [];
+    bus.queue.call(bus.msg("org.kde.frozen"), () => {});
+    bus.queue.call(bus.msg("org.kde.frozen"), () => { throw new Error("bad callback"); });
+    bus.queue.call(bus.msg("org.kde.other"), v => got.push(v));
+    bus.clock = 100;
+    bus.queue.tick();
+    check("dead + throw: next call sent", bus.sent.length, 2);
+    bus.sent[1].ok("ok");
+    check("dead + throw: next call answered", got, ["ok"]);
+    check("dead + throw: not busy", bus.queue.busy(), false);
+    check("dead + throw: logged", bus.warnings[1], "org.kde.frozen /p Get: Error: bad callback");
+}
+
+// 3. cancel() from a done() during tick(), two other calls timing out at the same tick.
+{
+    const bus = setup({ limit: 3, timeout: 100 });
+    const got = [];
+    bus.queue.call(bus.msg("org.kde.a"), v => { got.push("a:" + v); bus.queue.cancel(); });
+    bus.queue.call(bus.msg("org.kde.b"), v => got.push("b:" + v));
+    bus.queue.call(bus.msg("org.kde.c"), v => got.push("c:" + v));
+    bus.queue.call(bus.msg("org.kde.d"), v => got.push("d:" + v));
+    bus.clock = 100;
+    check("cancel in tick: tick returns not busy", bus.queue.tick(), false);
+    check("cancel in tick: no other done", got, ["a:null"]);
+    check("cancel in tick: waiting one never sent", bus.sent.length, 3);
+}
+
+// 4. cancel() from a done() called at once inside pump() (send answers synchronously).
+{
+    const got = [];
+    let queue;
+    queue = createQueue({
+        limit: 1,
+        send: (msg, ok) => ok(msg.member),
+        now: () => 0,
+    });
+    queue.call({ service: "s", path: "/", member: "first" }, v => { got.push(v); queue.cancel(); });
+    check("cancel in sync done: nothing else queued", queue.busy(), false);
+    queue.call({ service: "s", path: "/", member: "second" }, v => got.push(v));
+    check("cancel in sync done: queue still works", got, ["first", "second"]);
+    // Calls already waiting when a synchronous answer cancels: they must not leave.
+    // "hold" takes the only slot; when it ends, pump() sends "go", answered at once, whose
+    // done() cancels: "after" (still waiting) must never be sent.
+    const got2 = [], sent2 = [];
+    let holdOk = null;
+    const q2 = createQueue({
+        limit: 1,
+        send: (msg, ok) => { sent2.push(msg.member); if (msg.member === "go") ok("go"); else holdOk = ok; },
+        now: () => 0,
+    });
+    q2.call({ service: "s", path: "/", member: "hold" }, v => got2.push(v));
+    q2.call({ service: "s", path: "/", member: "go" }, v => { got2.push(v); q2.cancel(); });
+    q2.call({ service: "s", path: "/", member: "after" }, v => got2.push(v));
+    holdOk("hold");
+    check("cancel in sync done: waiting call not sent", sent2, ["hold", "go"]);
+    check("cancel in sync done: dones", got2, ["hold", "go"]);
+    check("cancel in sync done: not busy", q2.busy(), false);
+}
+
+// 5. call() from inside a done(): the limit holds, calls leave in arrival order.
+{
+    const bus = setup({ limit: 2 });
+    bus.queue.call(bus.msg("s", "a"), () => bus.queue.call(bus.msg("s", "inner"), () => {}));
+    bus.queue.call(bus.msg("s", "b"), () => {});
+    bus.queue.call(bus.msg("s", "c"), () => {});
+    bus.sent[0].ok(1);                         // a done -> inner queued after c
+    check("reentrant: limit kept", bus.sent.length, 3);
+    check("reentrant: order", bus.sent.map(s => s.msg.member), ["a", "b", "c"]);
+    bus.sent[1].ok(1);
+    check("reentrant: inner after c", bus.sent.map(s => s.msg.member), ["a", "b", "c", "inner"]);
+}
+
+// 6. A double answer (reply then error) calls done once.
+{
+    const bus = setup({ limit: 1 });
+    const got = [];
+    bus.queue.call(bus.msg(), v => got.push(v));
+    bus.sent[0].ok("first");
+    bus.sent[0].err("second");
+    bus.sent[0].ok("third");
+    check("double answer: one done", got, ["first"]);
+    check("double answer: no warning", bus.warnings, []);
+}
+
+// 7. Several calls to one service sent at different times: each has its own timeout.
+{
+    const bus = setup({ limit: 3, timeout: 100 });
+    const got = [];
+    bus.queue.call(bus.msg("s", "a"), v => got.push("a:" + v));
+    bus.clock = 50;
+    bus.queue.call(bus.msg("s", "b"), v => got.push("b:" + v));
+    bus.clock = 100;
+    bus.queue.tick();
+    check("own timeout: only the first ended", got, ["a:null"]);
+    bus.sent[1].ok("late but in time");
+    check("own timeout: second still answered", got, ["a:null", "b:late but in time"]);
+}
+
+// 8. Default options: limit 4, timeout 5000.
+{
+    const sent = [];
+    let clock = 0;
+    const got = [];
+    const queue = createQueue({ send: (msg, ok, err) => sent.push(msg), now: () => clock });
+    for (let i = 0; i < 6; i++) queue.call({ service: "s" + i, path: "/", member: "m" }, v => got.push(v));
+    check("defaults: limit 4", sent.length, 4);
+    clock = 4999; queue.tick();
+    check("defaults: not before 5000 ms", got.length, 0);
+    clock = 5000; queue.tick();
+    check("defaults: given up at 5000 ms", got.length, 4);
+}
+
+// onTimeout(msg): once per call given up, before its done; not for the dropped ones.
+{
+    const order = [];
+    const bus = setup({ limit: 1, timeout: 100, onTimeout: m => order.push("timeout:" + m.service) });
+    bus.queue.call(bus.msg("org.kde.frozen"), v => order.push("done:" + v));
+    bus.queue.call(bus.msg("org.kde.frozen"), v => order.push("dropped:" + v));
+    bus.queue.call(bus.msg("org.kde.ok"), v => order.push("ok:" + v));
+    bus.clock = 100;
+    bus.queue.tick();
+    bus.sent[1].ok("x");
+    bus.sent[0].err("late");
+    check("onTimeout: once, before done", order,
+          ["timeout:org.kde.frozen", "done:null", "dropped:null", "ok:x"]);
+}
+
 console.log(failed ? `${failed} failure(s)` : "OK: all cases");
 process.exit(failed ? 1 : 0);

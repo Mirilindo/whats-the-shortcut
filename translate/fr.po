@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: What's the Shortcut? 0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 23:50+0100\n"
-"PO-Revision-Date: 2026-12-06 17:45+0100\n"
+"POT-Creation-Date: 2026-12-17 20:58+0100\n"
+"PO-Revision-Date: 2026-12-17 21:10+0100\n"
 "Last-Translator: Mirilindo\n"
 "Language-Team: French\n"
 "Language: fr\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: package/contents/ui/GlobalShortcuts.qml:95
+#: package/contents/ui/GlobalShortcuts.qml:116
 msgid "The KGlobalAccel service did not answer."
 msgstr "Le service KGlobalAccel n'a pas répondu."
 
@@ -133,16 +133,20 @@ msgstr[1] "%1 résultats"
 msgid "Change Shortcut…"
 msgstr "Modifier le raccourci…"
 
-#: package/contents/ui/main.qml:491
+#: package/contents/ui/main.qml:496
+msgid "%1 did not answer in time: its own shortcuts may be missing."
+msgstr "%1 n'a pas répondu à temps : ses propres raccourcis peuvent manquer."
+
+#: package/contents/ui/main.qml:497
 msgid ""
 "%1 does not share its own shortcuts: only the desktop shortcuts are listed."
 msgstr ""
 "%1 ne partage pas ses propres raccourcis : seuls ceux du bureau sont listés."
 
-#: package/contents/ui/main.qml:503
+#: package/contents/ui/main.qml:509
 msgid "Could not read the shortcuts"
 msgstr "Impossible de lire les raccourcis"
 
-#: package/contents/ui/main.qml:504
+#: package/contents/ui/main.qml:510
 msgid "No matching shortcut"
 msgstr "Aucun raccourci correspondant"

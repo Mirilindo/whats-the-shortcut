@@ -28,6 +28,9 @@ Item {
     // hit the other window, so main.qml shows the rows without running them.
     property bool ambiguous: false
     property bool loading: false
+    // The application itself left a call without an answer during this load (frozen app):
+    // main.qml then says so, instead of "does not share its own shortcuts".
+    property bool notAnswering: false
     // Unique D-Bus name of the application's connection (":1.42", see pinOwner), "" when it
     // publishes nothing (GTK app, Firefox…).
     property string service: ""
@@ -66,7 +69,9 @@ Item {
         timeout: 5000,
         send: source.send,
         warn: m => console.warn("whatstheshortcut:", m),
-        onActive: () => { queueTimer.running = true }
+        onActive: () => { queueTimer.running = true },
+        // Not the bus itself (ListNames, pid questions): only the app's own calls.
+        onTimeout: msg => { if (msg.service !== "org.freedesktop.DBus") source.notAnswering = true }
     })
     Timer {
         id: queueTimer
@@ -104,6 +109,7 @@ Item {
         queue.cancel()             // the calls of the previous load: not sent any more
         source.windowTitle = windowTitle || ""
         ambiguous = false
+        notAnswering = false
         // `loading` goes true BEFORE the entries are emptied: whoever reacts to the empty
         // list must already know that the real one is on its way (else main.qml scrolled
         // to the app's section before its shortcuts had arrived).

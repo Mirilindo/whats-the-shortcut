@@ -8,15 +8,16 @@
 // and asyncCall gives no say over how long to wait: Qt's default, 25 s. An application that
 // hangs (frozen, stopped in a debugger) kept `loading` true for those 25 s (measured on a
 // stopped KWrite, 2026-12-17: 25.2 s; 5.0 s with this queue). Now a call without an answer
-// ends with done(null) after `timeout`, and the other calls to the same service end with
-// done(null) at once instead of each waiting too.
+// ends with done(null) after `timeout`, and the calls still waiting for the same service end
+// with done(null) at once instead of each waiting too (those already sent wait for their own
+// timeout: sent together, they end at the same tick).
 // Idea from the fork Me-Maped/whats-the-shortcut (its QueryQueue.qml), written again here.
 //
 // QML's JavaScript has no setTimeout: time comes from outside. The owner calls tick() from
 // a Timer while busy (onActive tells it when to start). Plain JS (no .pragma library) so
 // that node can load it: tests/test_dbusqueue.js.
 //
-// createQueue({ send, limit, timeout, now, warn, onActive }):
+// createQueue({ send, limit, timeout, now, warn, onActive, onTimeout }):
 //   send(msg, onReply(value), onError(message))   sends msg ({service, path, iface, member…})
 //   call(msg, done, wanted)  done(value), or done(null) on error / timeout / dead service.
 //                            wanted() (optional) is asked when the call is about to be sent:
@@ -25,6 +26,7 @@
 //                            called, late answers are ignored) and the dead services.
 //   tick()                   gives up the calls older than `timeout`; returns busy().
 //   busy()                   true while calls are waiting or running.
+//   onTimeout(msg) (option)  called for each call given up after `timeout`, before its done.
 
 function createQueue(options) {
     const send = options.send;
@@ -33,6 +35,7 @@ function createQueue(options) {
     const now = options.now || (() => Date.now());
     const warn = options.warn || (() => {});
     const onActive = options.onActive || (() => {});
+    const onTimeout = options.onTimeout || (() => {});
 
     let waiting = [];   // {msg, done, wanted}
     let running = [];   // same + started, settled
@@ -55,14 +58,24 @@ function createQueue(options) {
         while (running.length < limit && waiting.length > 0) {
             const call = waiting.shift();
             if (call.wanted && !call.wanted()) continue;
-            if (dead[call.msg.service]) { call.done(null); continue; }
+            if (dead[call.msg.service]) {
+                // Caught here: an exception would leave the other calls waiting for good
+                // (tick() does not send anything).
+                try { call.done(null); } catch (e) { warn(describe(call.msg) + ": " + e); }
+                continue;
+            }
             call.started = now();
             call.settled = false;
             running.push(call);
             try {
                 send(call.msg,
                      value => finish(call, value),
-                     message => { warn(describe(call.msg) + ": " + message); finish(call, null); });
+                     message => {
+                         // Not for a call already given up (timeout, cancel()): Qt still
+                         // reports its own 25 s timeout later.
+                         if (!call.settled) warn(describe(call.msg) + ": " + message);
+                         finish(call, null);
+                     });
             } catch (e) {
                 // e.g. an API missing from an older Plasma: this call fails, not the queue.
                 warn(describe(call.msg) + ": " + e);
@@ -90,6 +103,7 @@ function createQueue(options) {
             if (c.settled || t - c.started < timeout) continue;
             dead[c.msg.service] = true;
             warn(describe(c.msg) + ": no answer after " + timeout + " ms");
+            onTimeout(c.msg);
             finish(c, null);
         }
         return busy();

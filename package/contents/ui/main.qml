@@ -482,13 +482,19 @@ PlasmoidItem {
 
             // The remembered application publishes no shortcut of its own (Firefox, GTK,
             // Electron, or a KDE app that publishes none): say so, else the widget looks broken.
+            // If it did not answer in time (frozen app, given up after 5 s: dbusqueue.js), say
+            // that instead, also when part of its shortcuts were read before it froze.
             Kirigami.InlineMessage {
                 Layout.fillWidth: true
                 Layout.margins: Kirigami.Units.smallSpacing
-                type: Kirigami.MessageType.Information
+                type: appShortcuts.notAnswering ? Kirigami.MessageType.Warning
+                                                : Kirigami.MessageType.Information
                 visible: root.lastPid > 0 && root.lastAppName !== "" && !appShortcuts.loading
-                         && appShortcuts.entries.length === 0 && search.text === ""
-                text: i18n("%1 does not share its own shortcuts: only the desktop shortcuts are listed.", root.lastAppName)
+                         && (appShortcuts.notAnswering || appShortcuts.entries.length === 0)
+                         && search.text === ""
+                text: appShortcuts.notAnswering
+                      ? i18n("%1 did not answer in time: its own shortcuts may be missing.", root.lastAppName)
+                      : i18n("%1 does not share its own shortcuts: only the desktop shortcuts are listed.", root.lastAppName)
             }
 
             ShortcutList {
