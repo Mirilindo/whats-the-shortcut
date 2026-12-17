@@ -74,7 +74,7 @@ PlasmoidItem {
     // then activate no window at all, so nothing else would replace it, and its section would
     // stay at the top of the list with actions sent to a window that no longer exists.
     function forgetClosedWindow() {
-        if (lastWindow === "" || taskOfWindow(lastWindow)) return
+        if (lastWindow === "" || taskOfWindow(lastWindow, lastPid)) return
         lastPid = 0
         lastAppId = ""
         lastAppName = ""
@@ -94,12 +94,8 @@ PlasmoidItem {
     }
     // The remembered window's title now (it changes: other document, "modified" marker).
     function lastWindowTitle() {
-        for (let row = 0; row < tasks.count; ++row) {
-            const idx = tasks.index(row, 0)
-            if (String(tasks.data(idx, TaskManager.AbstractTasksModel.WinIdList) || "") === lastWindow)
-                return String(tasks.data(idx, Qt.DisplayRole) || "")
-        }
-        return ""
+        const idx = taskOfWindow(lastWindow, lastPid)
+        return idx ? String(tasks.data(idx, Qt.DisplayRole) || "") : ""
     }
     function loadApp() {
         appShortcuts.load(root.lastPid, root.lastWindowTitle())
@@ -148,11 +144,13 @@ PlasmoidItem {
     // The user's window, taken at the click: lastWindow follows the active window, and KWin
     // activates another one as soon as the popup closes (that is the very bug).
     property string targetWindow: ""
+    property int targetPid: 0
     function runLater(fn, behaviour) {
         pending = fn
         const windowAction = behaviour === "reopen" || behaviour === "hide"
         pendingWindowAction = windowAction
         targetWindow = lastWindow
+        targetPid = lastPid
         waitingFor = ""                  // a new click replaces an action still waiting
         activationTimeout.stop()
         reopenAfter = root.pinned && behaviour === "reopen"
@@ -160,17 +158,25 @@ PlasmoidItem {
         togglesAtRun = toggles
         runTimer.restart()
     }
-    function taskOfWindow(winIds) {
+    // A window is recognised by its id AND its process. On Wayland the id is a UUID
+    // ("{5558fe1d-…}"); on X11 it is a number the X server can give again, once a program
+    // has quit, to a window of another program (not tested on X11).
+    // Idea from the fork Me-Maped/whats-the-shortcut (taskOfWindow(win, pid)), written again.
+    function isWindow(idx, winIds, pid) {
+        return !!idx && idx.row >= 0
+            && String(tasks.data(idx, TaskManager.AbstractTasksModel.WinIdList) || "") === winIds
+            && Number(tasks.data(idx, TaskManager.AbstractTasksModel.AppPid) || 0) === pid
+    }
+    function taskOfWindow(winIds, pid) {
+        if (winIds === "") return null   // no window (a task still starting has no id either)
         for (let row = 0; row < tasks.count; ++row) {
             const idx = tasks.index(row, 0)
-            if (String(tasks.data(idx, TaskManager.AbstractTasksModel.WinIdList) || "") === winIds)
-                return idx
+            if (isWindow(idx, winIds, pid)) return idx
         }
         return null
     }
-    function activeWindow() {
-        const idx = tasks.activeTask
-        return idx && idx.row >= 0 ? String(tasks.data(idx, TaskManager.AbstractTasksModel.WinIdList) || "") : ""
+    function isTargetActive() {
+        return targetWindow !== "" && isWindow(tasks.activeTask, targetWindow, targetPid)
     }
     function runPending() {
         waitingFor = ""
@@ -200,16 +206,18 @@ PlasmoidItem {
     // Called on every change of the active window: runs the waiting action once its
     // window is active.
     function runIfTargetActive() {
-        if (waitingFor !== "" && activeWindow() === waitingFor) runPending()
+        if (waitingFor !== "" && isTargetActive()) runPending()
     }
     Timer {
         id: runTimer
         interval: 250
         onTriggered: {
-            // No remembered window (test window just opened): run as before.
-            if (!root.pendingWindowAction || root.targetWindow === "") { root.runPending(); return }
-            if (root.activeWindow() === root.targetWindow) { root.runPending(); return }
-            const idx = root.taskOfWindow(root.targetWindow)
+            if (!root.pendingWindowAction) { root.runPending(); return }
+            // No remembered window (its last one was closed, test window just opened): the
+            // action would hit whatever window KWin activates when the popup closes.
+            if (root.targetWindow === "") { root.dropPending("no window remembered"); return }
+            if (root.isTargetActive()) { root.runPending(); return }
+            const idx = root.taskOfWindow(root.targetWindow, root.targetPid)
             // The window is gone: better do nothing than act on another one.
             if (!idx) { root.dropPending("the window is closed"); return }
             if (!root.isVisibleWindow(idx)) { root.dropPending("the window is minimized or on another desktop"); return }
