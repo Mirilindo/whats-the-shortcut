@@ -67,6 +67,8 @@ has no overview, and nothing for the shortcuts of the active application.
   from trying every key. They hold the most useful shortcuts, not all of them, and only the default
   ones: the widget cannot see the ones you changed. Another version of the application may differ.
   Spotify documents no Linux keys: its list is the Windows one.
+- An application is missing? The settings page **Applications** and the message shown for an
+  application without a list open a pre-filled request on GitHub (an account is needed).
 - Only the **main shortcut** of each application action is shown, not its alternate one:
   applications do not publish it.
 - Some applications publish only part of their shortcuts. Konsole, for example, shows 6 of

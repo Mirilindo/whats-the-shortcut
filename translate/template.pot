@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: What's the Shortcut? 0.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 14:31+0100\n"
+"POT-Creation-Date: 2026-12-27 15:06+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,6 +17,28 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: package/contents/config/config.qml:8
+msgctxt "@title settings page: applications with a built-in list of shortcuts"
+msgid "Applications"
+msgstr ""
+
+#: package/contents/ui/ConfigApplications.qml:22
+msgid ""
+"Most KDE applications share their shortcuts with the widget. The "
+"applications below do not, so the widget has a built-in list for them:"
+msgstr ""
+
+#: package/contents/ui/ConfigApplications.qml:33
+msgid ""
+"Is an application you use missing? You can ask for it on GitHub (an account "
+"is needed)."
+msgstr ""
+
+#: package/contents/ui/ConfigApplications.qml:37
+msgctxt "@action:button opens a web page"
+msgid "Request an Application…"
+msgstr ""
 
 #: package/contents/ui/GlobalShortcuts.qml:116
 msgid "The KGlobalAccel service did not answer."
@@ -32,130 +54,139 @@ msgctxt "@info:accessible between two alternative shortcuts"
 msgid "or"
 msgstr ""
 
-#: package/contents/ui/main.qml:39
+#: package/contents/ui/main.qml:40
 msgid "Switch Between Windows"
 msgstr ""
 
-#: package/contents/ui/main.qml:40
+#: package/contents/ui/main.qml:41
 msgid "Virtual Desktops and Screens"
 msgstr ""
 
-#: package/contents/ui/main.qml:41
+#: package/contents/ui/main.qml:42
 msgid "Windows"
 msgstr ""
 
-#: package/contents/ui/main.qml:42
+#: package/contents/ui/main.qml:43
 msgid "Tiling"
 msgstr ""
 
-#: package/contents/ui/main.qml:43
+#: package/contents/ui/main.qml:44
 msgid "Move Window to Desktop or Screen"
 msgstr ""
 
-#: package/contents/ui/main.qml:44
+#: package/contents/ui/main.qml:45
 msgid "Overview and Effects"
 msgstr ""
 
-#: package/contents/ui/main.qml:45
+#: package/contents/ui/main.qml:46
 msgid "Zoom and Pointer"
 msgstr ""
 
-#: package/contents/ui/main.qml:46
+#: package/contents/ui/main.qml:47
 msgid "Window Manager: Other"
 msgstr ""
 
-#: package/contents/ui/main.qml:48
+#: package/contents/ui/main.qml:49
 msgctxt "@item global shortcut that starts an app"
 msgid "Launch %1"
 msgstr ""
 
-#: package/contents/ui/main.qml:325 package/contents/ui/main.qml:484
+#: package/contents/ui/main.qml:326 package/contents/ui/main.qml:485
 msgctxt "@info search keyword"
 msgid "conflict"
 msgstr ""
 
-#: package/contents/ui/main.qml:333
+#: package/contents/ui/main.qml:334
 msgctxt "@title section, %1 is an application"
 msgid "%1 (default shortcuts)"
 msgstr ""
 
-#: package/contents/ui/main.qml:337
+#: package/contents/ui/main.qml:338
 msgctxt "@title section of the most useful desktop shortcuts"
 msgid "Essentials"
 msgstr ""
 
-#: package/contents/ui/main.qml:346
+#: package/contents/ui/main.qml:347
 msgid ""
 "Press its key to use it. It cannot be run from here: its effect cannot be "
 "undone."
 msgstr ""
 
-#: package/contents/ui/main.qml:347
+#: package/contents/ui/main.qml:348
 msgid ""
 "Press its key in the window to use it. It cannot be run from here: it acts "
 "on what is selected there, which cannot be seen from here."
 msgstr ""
 
-#: package/contents/ui/main.qml:348
+#: package/contents/ui/main.qml:349
 msgid "Several %1 windows are open: press the key in the window you want."
 msgstr ""
 
-#: package/contents/ui/main.qml:349
+#: package/contents/ui/main.qml:350
 msgid "Not available right now in %1."
 msgstr ""
 
-#: package/contents/ui/main.qml:358
+#: package/contents/ui/main.qml:359
 msgid "Same key as: %1"
 msgstr ""
 
-#: package/contents/ui/main.qml:374
+#: package/contents/ui/main.qml:375
 msgid "Taken by the desktop shortcut: %1"
 msgstr ""
 
-#: package/contents/ui/main.qml:387
+#: package/contents/ui/main.qml:388
 msgid ""
 "Default shortcut of %1, from a list built into this widget: a change made in "
 "%1 is not seen here. Press the key in %1 to use it."
 msgstr ""
 
-#: package/contents/ui/main.qml:470
+#: package/contents/ui/main.qml:471
 msgid "Search actions and keys…"
 msgstr ""
 
-#: package/contents/ui/main.qml:483
+#: package/contents/ui/main.qml:484
 msgid "%1 conflict"
 msgid_plural "%1 conflicts"
 msgstr[0] ""
 msgstr[1] ""
 
-#: package/contents/ui/main.qml:485
+#: package/contents/ui/main.qml:486
 msgid "Keys bound to more than one action. Click to list them."
 msgstr ""
 
-#: package/contents/ui/main.qml:491
+#: package/contents/ui/main.qml:492
 msgid "%1 result"
 msgid_plural "%1 results"
 msgstr[0] ""
 msgstr[1] ""
 
-#: package/contents/ui/main.qml:530
+#: package/contents/ui/main.qml:531
 msgid "Change Shortcut…"
 msgstr ""
 
-#: package/contents/ui/main.qml:558
+#: package/contents/ui/main.qml:559
 msgid "%1 did not answer in time: its own shortcuts may be missing."
 msgstr ""
 
-#: package/contents/ui/main.qml:559
+#: package/contents/ui/main.qml:560
 msgid ""
 "%1 does not share its own shortcuts: only the desktop shortcuts are listed."
 msgstr ""
 
-#: package/contents/ui/main.qml:571
+#: package/contents/ui/main.qml:564
+msgctxt "@action:button opens a web page"
+msgid "Request a List…"
+msgstr ""
+
+#: package/contents/ui/main.qml:565
+msgid "Ask on GitHub for the shortcuts of %1 to be added to the widget"
+msgstr ""
+
+#: package/contents/ui/main.qml:579
 msgid "Could not read the shortcuts"
 msgstr ""
 
-#: package/contents/ui/main.qml:572
+#: package/contents/ui/main.qml:580
 msgid "No matching shortcut"
 msgstr ""
 

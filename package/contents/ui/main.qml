@@ -20,6 +20,7 @@ import org.kde.kquickcontrols as KQC
 import org.kde.taskmanager as TaskManager
 import "sorting.js" as Sorting
 import "essentials.js" as Essentials
+import "request.js" as Request
 import "sheets.js" as Sheets
 
 PlasmoidItem {
@@ -557,6 +558,13 @@ PlasmoidItem {
                 text: appShortcuts.notAnswering
                       ? i18n("%1 did not answer in time: its own shortcuts may be missing.", root.lastAppName)
                       : i18n("%1 does not share its own shortcuts: only the desktop shortcuts are listed.", root.lastAppName)
+                actions: Kirigami.Action {
+                    visible: !appShortcuts.notAnswering
+                    icon.name: "internet-services"
+                    text: i18nc("@action:button opens a web page", "Request a List…")
+                    tooltip: i18n("Ask on GitHub for the shortcuts of %1 to be added to the widget", root.lastAppName)
+                    onTriggered: Qt.openUrlExternally(Request.requestUrl(root.lastAppName, root.lastAppId))
+                }
             }
 
             ShortcutList {
