@@ -3,7 +3,8 @@
 
 // The list of shortcuts, with its empty and loading states.
 // Model roles used here: name, keysText (alternatives separated by "\n"), conflictTip
-// ("" = no conflict), blockedTip ("" = can be run), section. Other roles stay
+// ("" = no conflict), blockedTip ("" = can be run), sheetTip ("" = not a row of a built-in
+// sheet, which is only a reminder and cannot be run), section. Other roles stay
 // available via model.get(i).
 import QtQuick
 import QtQuick.Layouts
@@ -108,6 +109,7 @@ ColumnLayout {
                 required property string keysText
                 required property string conflictTip
                 required property string blockedTip     // "" = can be run from the list
+                required property string sheetTip       // built-in sheet: a reminder, never run
                 width: ListView.view.width - ListView.view.leftMargin - ListView.view.rightMargin
                 readonly property bool keyboardCurrent: ListView.isCurrentItem && list.activeFocus
                 highlighted: keyboardCurrent || index === column.defaultIndex || index === column.menuIndex
@@ -119,19 +121,19 @@ ColumnLayout {
                 Accessible.name: row.name
                 Accessible.description: [
                     row.keysText.split("\n").join(" " + i18nc("@info:accessible between two alternative shortcuts", "or") + " "),
-                    row.blockedTip, row.conflictTip].filter(s => s).join(". ")
+                    row.blockedTip, row.sheetTip, row.conflictTip].filter(s => s).join(". ")
 
                 // Why the row is locked, what it conflicts with, the full name when cut:
                 // on hover, on the keyboard-selected row, and right away on a click on a
                 // locked row (a click that does nothing must say why).
-                readonly property string tip: [nameLabel.truncated ? row.name : "", row.blockedTip, row.conflictTip]
+                readonly property string tip: [nameLabel.truncated ? row.name : "", row.blockedTip, row.sheetTip, row.conflictTip]
                                               .filter(s => s).join("\n\n")
                 property bool clickedLocked: false
                 PlasmaComponents.ToolTip.text: row.tip
                 PlasmaComponents.ToolTip.delay: clickedLocked ? 0 : Kirigami.Units.toolTipDelay
                 PlasmaComponents.ToolTip.visible: row.tip !== "" && (row.hovered || row.keyboardCurrent || row.clickedLocked)
                 onClicked: {
-                    if (row.blockedTip !== "") { row.clickedLocked = true; lockedTipTimer.restart() }
+                    if (row.blockedTip !== "" || row.sheetTip !== "") { row.clickedLocked = true; lockedTipTimer.restart() }
                     else column.activated(index)
                 }
                 Timer { id: lockedTipTimer; interval: 4000; onTriggered: row.clickedLocked = false }

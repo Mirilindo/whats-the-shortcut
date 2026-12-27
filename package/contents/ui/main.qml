@@ -3,7 +3,8 @@
 
 // What's the Shortcut? — one list of shortcuts: the desktop's (KGlobalAccel), plus those of
 // the active application (KXmlGui apps, read over D-Bus) merged into that app's section,
-// shown first, then the Essentials (essentials.js).
+// shown first, then the Essentials (essentials.js). An app that publishes none may have a
+// built-in sheet of its default shortcuts instead (sheets.js), also found by the search.
 // Open it with the widget's own global shortcut (widget settings -> Keyboard Shortcuts).
 // Click a row (or Enter) to run the action; right-click (or Menu key) to change its
 // shortcut. A key bound twice, or an app key taken by a desktop shortcut, is flagged.
@@ -15,9 +16,11 @@ import org.kde.plasma.components as PlasmaComponents
 import org.kde.plasma.extras as PlasmaExtras
 import org.kde.kirigami as Kirigami
 import org.kde.kcmutils as KCMUtils
+import org.kde.kquickcontrols as KQC
 import org.kde.taskmanager as TaskManager
 import "sorting.js" as Sorting
 import "essentials.js" as Essentials
+import "sheets.js" as Sheets
 
 PlasmoidItem {
     id: root
@@ -46,6 +49,31 @@ PlasmoidItem {
     }
 
     AppShortcuts { id: appShortcuts }
+
+    // ===== Built-in sheets (sheets.js) =====
+    KQC.KeySequenceItem { id: keyConv; visible: false }
+    // [{ appIds, name, entries: [{ name, keys }] }], keys written like those of the other
+    // rows ("Ctrl+Maj+Suppr" in French), so that they look the same and are searched the same.
+    property var sheets: []
+    // (A member function: an arrow function with a block here makes qmllint stop silently.)
+    function localKey(key) {
+        const range = key.split("…")          // "Alt+1…8": only "Alt+1" is a key
+        keyConv.keySequence = range[0]
+        return [String(keyConv.keySequence)].concat(range.slice(1)).join("…")
+    }
+    function loadSheets() {
+        const all = Sheets.allSheets(text => i18n(text))
+        for (const sheet of all)
+            for (const e of sheet.entries)
+                e.keys = e.keys.map(localKey)
+        sheets = all
+    }
+    // The active application's sheet, null if it has none or publishes its own shortcuts.
+    // refilter() calls the function: it runs on the very change that updates the property.
+    function findActiveSheet() {
+        return appShortcuts.entries.length === 0 ? Sheets.sheetFor(sheets, lastAppId) : null
+    }
+    readonly property var activeSheet: findActiveSheet()
 
     // ===== Which application was the user in? =====
     // Once our popup is open, the active window is no longer the user's application. So
@@ -115,7 +143,7 @@ PlasmoidItem {
         toggles++
         if (root.expanded) { pinned = false; reloadAll() }
     }
-    Component.onCompleted: shortcuts.reload()
+    Component.onCompleted: { loadSheets(); shortcuts.reload() }
     // A widget on the desktop (or the plasmawindowed test window) stays expanded: follow
     // the active application live. (A pinned popup hidden for a window action reloads when it
     // comes back: see reopenTimer.)
@@ -289,7 +317,7 @@ PlasmoidItem {
         // run another action that took its place.
         // Order: the active application's section first (its desktop shortcuts, then its
         // window's), then Essentials (only when nothing is searched), then KWin's themes,
-        // then the other components alphabetically.
+        // then the other components alphabetically, then (search only) the other apps' sheets.
         function refilter(fromSearch) {
             const selectedKey = rowKey(list.currentIndex)
             const words = search.text.toLowerCase().split(/\s+/).filter(w => w)
@@ -301,8 +329,11 @@ PlasmoidItem {
             // section named after the app.
             const appComponent = root.lastAppId ? root.lastAppId + ".desktop" : ""
             const own = shortcuts.entries.find(e => e.component === appComponent)
-            const hasApp = appShortcuts.entries.length > 0 || !!own
-            const appTitle = hasApp ? (own ? own.section : root.lastAppName) : ""
+            const activeSheet = root.findActiveSheet()
+            const sheetTitle = sheet => i18nc("@title section, %1 is an application", "%1 (default shortcuts)", sheet.name)
+            const appTitle = activeSheet ? sheetTitle(activeSheet)
+                           : own ? own.section
+                           : appShortcuts.entries.length > 0 ? root.lastAppName : ""
             const essentialsTitle = i18nc("@title section of the most useful desktop shortcuts", "Essentials")
 
             // Desktop keys, to spot app keys that never reach the app: the desktop
@@ -325,7 +356,7 @@ PlasmoidItem {
                               section: inApp ? appTitle : e.section, name: e.name,
                               keys: e.keys, conflicts: e.conflicts.length,
                               tip: e.conflicts.length ? i18n("Same key as: %1", e.conflicts.join(", ")) : "",
-                              hay: e.componentName, path: e.path, actionId: e.action,
+                              hay: e.componentName, path: e.path, actionId: e.action, sheetTip: "",
                               component: e.component, service: "",
                               blockedTip: e.blocked ? irreversible : "",
                               pinnedBehaviour: e.pinnedBehaviour, needsWindow: e.needsWindow }
@@ -341,13 +372,25 @@ PlasmoidItem {
                 rows.push({ kind: "app", rank: -2, order: 0, section: appTitle, name: e.name,
                             keys: e.keys, conflicts: takenBy.length,
                             tip: takenBy.length ? i18n("Taken by the desktop shortcut: %1", takenBy.join(", ")) : "",
-                            hay: root.lastAppName, path: e.path, actionId: "",
+                            hay: root.lastAppName, path: e.path, actionId: "", sheetTip: "",
                             component: "", service: e.service,
                             blockedTip: e.blocked ? onSelection
                                       : appShortcuts.ambiguous ? severalWindows
                                       : !e.enabled ? unavailable : "",
                             // Triggered over D-Bus in the app: the focus does not matter.
                             pinnedBehaviour: "none", needsWindow: false })
+            }
+            // Sheets: the active app's at the top, the others' only for a search, at the end.
+            // No conflict is looked for: these keys only act in their own application.
+            for (const sheet of root.sheets) {
+                if (sheet !== activeSheet && words.length === 0) continue
+                const tip = i18n("Default shortcut of %1, from a list built into this widget: a change made in %1 is not seen here. Press the key in %1 to use it.", sheet.name)
+                for (const e of sheet.entries)
+                    rows.push({ kind: "sheet", rank: sheet === activeSheet ? -2 : 1000, order: 0,
+                                section: sheetTitle(sheet), name: e.name, keys: e.keys,
+                                conflicts: 0, tip: "", hay: "", path: "", actionId: e.name,
+                                component: "", service: "", blockedTip: "", sheetTip: tip,
+                                pinnedBehaviour: "none", needsWindow: false })
             }
             // In the app's section, its desktop shortcuts ("Launch Dolphin") come first, then
             // the window's; Essentials keep their own order; the rest by name.
@@ -366,7 +409,7 @@ PlasmoidItem {
                 // delegate's base type (QQuickAbstractButton) and cannot be shadowed.
                 shown.append({ kind: r.kind, section: r.section, name: r.name,
                                keysText: r.keys.join("\n"), conflictTip: r.tip,
-                               blockedTip: r.blockedTip,
+                               blockedTip: r.blockedTip, sheetTip: r.sheetTip,
                                path: r.path, actionId: r.actionId, component: r.component,
                                service: r.service, pinnedBehaviour: r.pinnedBehaviour,
                                needsWindow: r.needsWindow })
@@ -411,7 +454,7 @@ PlasmoidItem {
         function run(i) {
             if (i < 0 || i >= shown.count) return
             const e = shown.get(i)
-            if (e.blockedTip !== "") return       // the row's tooltip says why
+            if (e.blockedTip !== "" || e.kind === "sheet") return   // the row's tooltip says why
             const kind = e.kind, path = e.path, actionId = e.actionId, service = e.service
             root.runLater(() => kind === "app" ? appShortcuts.trigger(service, path)
                                                : shortcuts.invoke(path, actionId),
@@ -508,7 +551,8 @@ PlasmoidItem {
                 type: appShortcuts.notAnswering ? Kirigami.MessageType.Warning
                                                 : Kirigami.MessageType.Information
                 visible: root.lastPid > 0 && root.lastAppName !== "" && !appShortcuts.loading
-                         && (appShortcuts.notAnswering || appShortcuts.entries.length === 0)
+                         && (appShortcuts.notAnswering
+                             || (appShortcuts.entries.length === 0 && !root.activeSheet))
                          && search.text === ""
                 text: appShortcuts.notAnswering
                       ? i18n("%1 did not answer in time: its own shortcuts may be missing.", root.lastAppName)
@@ -530,6 +574,7 @@ PlasmoidItem {
                 onActivated: i => full.run(i)
                 onMenuRequested: (i, from, at) => {
                     const e = shown.get(i)
+                    if (e.kind === "sheet") return    // nothing here can change its shortcut
                     rowMenu.forApp = e.kind === "app"
                     rowMenu.component = e.component
                     rowMenu.service = appShortcuts.service
