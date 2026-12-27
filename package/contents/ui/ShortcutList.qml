@@ -47,6 +47,13 @@ ColumnLayout {
         list.positionViewAtIndex(i, ListView.Beginning)
     }
 
+    // Enter on a row that cannot be run: shows why, as a click does.
+    function explain(i) {
+        list.positionViewAtIndex(i, ListView.Contain)
+        const item = list.itemAtIndex(i)
+        if (item) item.explain()
+    }
+
     spacing: Kirigami.Units.smallSpacing
 
     PlasmaComponents.ScrollView {
@@ -129,11 +136,12 @@ ColumnLayout {
                 readonly property string tip: [nameLabel.truncated ? row.name : "", row.blockedTip, row.sheetTip, row.conflictTip]
                                               .filter(s => s).join("\n\n")
                 property bool clickedLocked: false
+                function explain() { clickedLocked = true; lockedTipTimer.restart() }
                 PlasmaComponents.ToolTip.text: row.tip
                 PlasmaComponents.ToolTip.delay: clickedLocked ? 0 : Kirigami.Units.toolTipDelay
                 PlasmaComponents.ToolTip.visible: row.tip !== "" && (row.hovered || row.keyboardCurrent || row.clickedLocked)
                 onClicked: {
-                    if (row.blockedTip !== "" || row.sheetTip !== "") { row.clickedLocked = true; lockedTipTimer.restart() }
+                    if (row.blockedTip !== "" || row.sheetTip !== "") row.explain()
                     else column.activated(index)
                 }
                 Timer { id: lockedTipTimer; interval: 4000; onTriggered: row.clickedLocked = false }

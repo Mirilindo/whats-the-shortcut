@@ -312,7 +312,7 @@ PlasmoidItem {
             return e.kind + "|" + e.section + "|" + e.path + "|" + e.actionId
         }
 
-        // Rebuilt from both sources on every search change (~200 rows: under 1 ms, measured).
+        // Rebuilt on every search change: up to about 1300 rows with the sheets, 90 ms at worst (measured).
         // fromSearch: the user typed, so select the first match. Otherwise (data reloaded)
         // the selected action stays selected (found again by rowKey), so that Enter does not
         // run another action that took its place.
@@ -383,7 +383,10 @@ PlasmoidItem {
             }
             // Sheets: the active app's at the top, the others' only for a search, at the end.
             // No conflict is looked for: these keys only act in their own application.
+            // Nor are they listed by the "N conflicts" button (Meld has a "Next Conflict").
+            const onlyConflicts = words.join(" ") === conflictWord
             for (const sheet of root.sheets) {
+                if (onlyConflicts) break
                 if (sheet !== activeSheet && words.length === 0) continue
                 const tip = i18n("Default shortcut of %1, from a list built into this widget: a change made in %1 is not seen here. Press the key in %1 to use it.", sheet.name)
                 for (const e of sheet.entries)
@@ -455,7 +458,7 @@ PlasmoidItem {
         function run(i) {
             if (i < 0 || i >= shown.count) return
             const e = shown.get(i)
-            if (e.blockedTip !== "" || e.kind === "sheet") return   // the row's tooltip says why
+            if (e.blockedTip !== "" || e.kind === "sheet") { list.explain(i); return }
             const kind = e.kind, path = e.path, actionId = e.actionId, service = e.service
             root.runLater(() => kind === "app" ? appShortcuts.trigger(service, path)
                                                : shortcuts.invoke(path, actionId),

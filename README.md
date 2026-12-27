@@ -14,15 +14,16 @@ has no overview, and nothing for the shortcuts of the active application.
 
 - **One list for everything**: the desktop shortcuts (KWin, Plasma, Spectacle, media keys…)
   and the shortcuts of the active window's application. The section of the application you
-  were using comes first, marked "Active Window". If it does not share its shortcuts, or does
-  not answer (a frozen application, given up after 5 seconds), the widget says so.
+  were using comes first, marked "Active Window". If its shortcuts are not known, or if it
+  does not answer (a frozen application, given up after 5 seconds), the widget says so.
 - **Applications that share nothing**: the widget has built-in lists of default shortcuts for 34
   of them: Firefox, Chromium/Chrome/Brave, LibreOffice (Writer, Calc, Impress), GIMP, Steam, VLC,
   mpv, OBS Studio, Thunderbird, Telegram, Discord, Signal, Spotify, VS Code, Obsidian, Inkscape,
   Blender, Audacity, qBittorrent, KeePassXC, ONLYOFFICE, GNOME Files, Thunar, Evince, GNOME Image
   Viewer, GNOME Text Editor, GNOME Terminal, GNOME Calculator, File Roller, GParted, KiCad, kitty,
   Meld and Spectacle. A list comes first when its application is the active window; from any other
-  application, the search finds its shortcuts too.
+  application, the search finds its shortcuts too. These rows are only a reminder: they cannot be
+  run from the widget.
 - **Essentials**: a short section with the shortcuts that matter most when you start with
   Plasma (launcher, KRunner, switching windows, overview, tiling, clipboard, screenshot, lock).
   The widget picks the actions; their keys are read from your settings, so they stay right if

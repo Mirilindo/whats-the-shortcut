@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: What's the Shortcut? 0.2\n"
+"Project-Id-Version: What's the Shortcut? 0.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 15:06+0100\n"
+"POT-Creation-Date: 2026-12-27 15:16+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -44,12 +44,12 @@ msgstr ""
 msgid "The KGlobalAccel service did not answer."
 msgstr ""
 
-#: package/contents/ui/ShortcutList.qml:80
+#: package/contents/ui/ShortcutList.qml:87
 msgctxt "@info label next to the section of the active application"
 msgid "Active Window"
 msgstr ""
 
-#: package/contents/ui/ShortcutList.qml:123
+#: package/contents/ui/ShortcutList.qml:130
 msgctxt "@info:accessible between two alternative shortcuts"
 msgid "or"
 msgstr ""
@@ -91,7 +91,7 @@ msgctxt "@item global shortcut that starts an app"
 msgid "Launch %1"
 msgstr ""
 
-#: package/contents/ui/main.qml:326 package/contents/ui/main.qml:485
+#: package/contents/ui/main.qml:326 package/contents/ui/main.qml:488
 msgctxt "@info search keyword"
 msgid "conflict"
 msgstr ""
@@ -134,72 +134,72 @@ msgstr ""
 msgid "Taken by the desktop shortcut: %1"
 msgstr ""
 
-#: package/contents/ui/main.qml:388
+#: package/contents/ui/main.qml:391
 msgid ""
 "Default shortcut of %1, from a list built into this widget: a change made in "
 "%1 is not seen here. Press the key in %1 to use it."
 msgstr ""
 
-#: package/contents/ui/main.qml:471
+#: package/contents/ui/main.qml:474
 msgid "Search actions and keys…"
 msgstr ""
 
-#: package/contents/ui/main.qml:484
+#: package/contents/ui/main.qml:487
 msgid "%1 conflict"
 msgid_plural "%1 conflicts"
 msgstr[0] ""
 msgstr[1] ""
 
-#: package/contents/ui/main.qml:486
+#: package/contents/ui/main.qml:489
 msgid "Keys bound to more than one action. Click to list them."
 msgstr ""
 
-#: package/contents/ui/main.qml:492
+#: package/contents/ui/main.qml:495
 msgid "%1 result"
 msgid_plural "%1 results"
 msgstr[0] ""
 msgstr[1] ""
 
-#: package/contents/ui/main.qml:531
+#: package/contents/ui/main.qml:534
 msgid "Change Shortcut…"
 msgstr ""
 
-#: package/contents/ui/main.qml:559
+#: package/contents/ui/main.qml:562
 msgid "%1 did not answer in time: its own shortcuts may be missing."
 msgstr ""
 
-#: package/contents/ui/main.qml:560
+#: package/contents/ui/main.qml:563
 msgid ""
 "%1 does not share its own shortcuts: only the desktop shortcuts are listed."
 msgstr ""
 
-#: package/contents/ui/main.qml:564
+#: package/contents/ui/main.qml:567
 msgctxt "@action:button opens a web page"
 msgid "Request a List…"
 msgstr ""
 
-#: package/contents/ui/main.qml:565
+#: package/contents/ui/main.qml:568
 msgid "Ask on GitHub for the shortcuts of %1 to be added to the widget"
 msgstr ""
 
-#: package/contents/ui/main.qml:579
+#: package/contents/ui/main.qml:582
 msgid "Could not read the shortcuts"
 msgstr ""
 
-#: package/contents/ui/main.qml:580
+#: package/contents/ui/main.qml:583
 msgid "No matching shortcut"
 msgstr ""
 
 #: package/contents/ui/sheets.js:35 package/contents/ui/sheets.js:103
-#: package/contents/ui/sheets.js:766 package/contents/ui/sheets.js:1027
-#: package/contents/ui/sheets.js:1064 package/contents/ui/sheets.js:1186
-#: package/contents/ui/sheets.js:1216
+#: package/contents/ui/sheets.js:766 package/contents/ui/sheets.js:1036
+#: package/contents/ui/sheets.js:1073 package/contents/ui/sheets.js:1195
+#: package/contents/ui/sheets.js:1225
 msgid "New Tab"
 msgstr ""
 
 #: package/contents/ui/sheets.js:36 package/contents/ui/sheets.js:104
-#: package/contents/ui/sheets.js:1066 package/contents/ui/sheets.js:1159
-#: package/contents/ui/sheets.js:1188 package/contents/ui/sheets.js:1217
+#: package/contents/ui/sheets.js:1075 package/contents/ui/sheets.js:1168
+#: package/contents/ui/sheets.js:1197 package/contents/ui/sheets.js:1226
 msgid "Close Tab"
 msgstr ""
 
@@ -208,16 +208,18 @@ msgid "Reopen Last Closed Tab or Window"
 msgstr ""
 
 #: package/contents/ui/sheets.js:38 package/contents/ui/sheets.js:106
-#: package/contents/ui/sheets.js:982 package/contents/ui/sheets.js:1031
-#: package/contents/ui/sheets.js:1069 package/contents/ui/sheets.js:1161
-#: package/contents/ui/sheets.js:1190 package/contents/ui/sheets.js:1218
+#: package/contents/ui/sheets.js:768 package/contents/ui/sheets.js:991
+#: package/contents/ui/sheets.js:1040 package/contents/ui/sheets.js:1078
+#: package/contents/ui/sheets.js:1170 package/contents/ui/sheets.js:1199
+#: package/contents/ui/sheets.js:1227
 msgid "Next Tab"
 msgstr ""
 
 #: package/contents/ui/sheets.js:39 package/contents/ui/sheets.js:107
-#: package/contents/ui/sheets.js:983 package/contents/ui/sheets.js:1032
-#: package/contents/ui/sheets.js:1070 package/contents/ui/sheets.js:1162
-#: package/contents/ui/sheets.js:1191 package/contents/ui/sheets.js:1219
+#: package/contents/ui/sheets.js:769 package/contents/ui/sheets.js:992
+#: package/contents/ui/sheets.js:1041 package/contents/ui/sheets.js:1079
+#: package/contents/ui/sheets.js:1171 package/contents/ui/sheets.js:1200
+#: package/contents/ui/sheets.js:1228
 msgid "Previous Tab"
 msgstr ""
 
@@ -226,22 +228,22 @@ msgid "Cycle Through Tabs"
 msgstr ""
 
 #: package/contents/ui/sheets.js:41 package/contents/ui/sheets.js:108
-#: package/contents/ui/sheets.js:1192
+#: package/contents/ui/sheets.js:1201
 msgid "Move Tab Forward"
 msgstr ""
 
 #: package/contents/ui/sheets.js:42 package/contents/ui/sheets.js:109
-#: package/contents/ui/sheets.js:1193
+#: package/contents/ui/sheets.js:1202
 msgid "Move Tab Backward"
 msgstr ""
 
 #: package/contents/ui/sheets.js:43 package/contents/ui/sheets.js:110
-#: package/contents/ui/sheets.js:556
+#: package/contents/ui/sheets.js:556 package/contents/ui/sheets.js:770
 msgid "Go to Tab 1 to 8"
 msgstr ""
 
 #: package/contents/ui/sheets.js:44 package/contents/ui/sheets.js:111
-#: package/contents/ui/sheets.js:557
+#: package/contents/ui/sheets.js:557 package/contents/ui/sheets.js:771
 msgid "Go to Last Tab"
 msgstr ""
 
@@ -254,9 +256,9 @@ msgid "Mute or Unmute Tab"
 msgstr ""
 
 #: package/contents/ui/sheets.js:47 package/contents/ui/sheets.js:114
-#: package/contents/ui/sheets.js:709 package/contents/ui/sheets.js:1065
-#: package/contents/ui/sheets.js:1154 package/contents/ui/sheets.js:1187
-#: package/contents/ui/sheets.js:1215 package/contents/ui/sheets.js:1368
+#: package/contents/ui/sheets.js:709 package/contents/ui/sheets.js:1074
+#: package/contents/ui/sheets.js:1163 package/contents/ui/sheets.js:1196
+#: package/contents/ui/sheets.js:1224 package/contents/ui/sheets.js:1377
 msgid "New Window"
 msgstr ""
 
@@ -269,9 +271,9 @@ msgid "Reopen Last Closed Window"
 msgstr ""
 
 #: package/contents/ui/sheets.js:50 package/contents/ui/sheets.js:116
-#: package/contents/ui/sheets.js:582 package/contents/ui/sheets.js:1067
-#: package/contents/ui/sheets.js:1121 package/contents/ui/sheets.js:1189
-#: package/contents/ui/sheets.js:1369 package/contents/ui/sheets.js:1409
+#: package/contents/ui/sheets.js:582 package/contents/ui/sheets.js:1076
+#: package/contents/ui/sheets.js:1130 package/contents/ui/sheets.js:1198
+#: package/contents/ui/sheets.js:1378 package/contents/ui/sheets.js:1418
 msgid "Close Window"
 msgstr ""
 
@@ -279,10 +281,10 @@ msgstr ""
 #: package/contents/ui/sheets.js:260 package/contents/ui/sheets.js:301
 #: package/contents/ui/sheets.js:380 package/contents/ui/sheets.js:441
 #: package/contents/ui/sheets.js:489 package/contents/ui/sheets.js:561
-#: package/contents/ui/sheets.js:583 package/contents/ui/sheets.js:872
-#: package/contents/ui/sheets.js:936 package/contents/ui/sheets.js:970
-#: package/contents/ui/sheets.js:1270 package/contents/ui/sheets.js:1387
-#: package/contents/ui/sheets.js:1442
+#: package/contents/ui/sheets.js:583 package/contents/ui/sheets.js:877
+#: package/contents/ui/sheets.js:945 package/contents/ui/sheets.js:979
+#: package/contents/ui/sheets.js:1279 package/contents/ui/sheets.js:1396
+#: package/contents/ui/sheets.js:1451
 msgid "Quit"
 msgstr ""
 
@@ -299,8 +301,8 @@ msgid "Home Page"
 msgstr ""
 
 #: package/contents/ui/sheets.js:55 package/contents/ui/sheets.js:120
-#: package/contents/ui/sheets.js:1055 package/contents/ui/sheets.js:1089
-#: package/contents/ui/sheets.js:1120
+#: package/contents/ui/sheets.js:1064 package/contents/ui/sheets.js:1098
+#: package/contents/ui/sheets.js:1129
 msgid "Reload"
 msgstr ""
 
@@ -330,14 +332,14 @@ msgid "Find in Page"
 msgstr ""
 
 #: package/contents/ui/sheets.js:62 package/contents/ui/sheets.js:127
-#: package/contents/ui/sheets.js:1101 package/contents/ui/sheets.js:1196
-#: package/contents/ui/sheets.js:1262 package/contents/ui/sheets.js:1283
+#: package/contents/ui/sheets.js:1110 package/contents/ui/sheets.js:1205
+#: package/contents/ui/sheets.js:1271 package/contents/ui/sheets.js:1292
 msgid "Find Next"
 msgstr ""
 
 #: package/contents/ui/sheets.js:63 package/contents/ui/sheets.js:128
-#: package/contents/ui/sheets.js:1102 package/contents/ui/sheets.js:1197
-#: package/contents/ui/sheets.js:1263
+#: package/contents/ui/sheets.js:1111 package/contents/ui/sheets.js:1206
+#: package/contents/ui/sheets.js:1272
 msgid "Find Previous"
 msgstr ""
 
@@ -351,31 +353,31 @@ msgstr ""
 
 #: package/contents/ui/sheets.js:66 package/contents/ui/sheets.js:129
 #: package/contents/ui/sheets.js:339 package/contents/ui/sheets.js:753
-#: package/contents/ui/sheets.js:824 package/contents/ui/sheets.js:894
-#: package/contents/ui/sheets.js:1014 package/contents/ui/sheets.js:1052
-#: package/contents/ui/sheets.js:1086 package/contents/ui/sheets.js:1112
-#: package/contents/ui/sheets.js:1133 package/contents/ui/sheets.js:1172
-#: package/contents/ui/sheets.js:1198 package/contents/ui/sheets.js:1288
-#: package/contents/ui/sheets.js:1438
+#: package/contents/ui/sheets.js:829 package/contents/ui/sheets.js:899
+#: package/contents/ui/sheets.js:1023 package/contents/ui/sheets.js:1061
+#: package/contents/ui/sheets.js:1095 package/contents/ui/sheets.js:1121
+#: package/contents/ui/sheets.js:1142 package/contents/ui/sheets.js:1181
+#: package/contents/ui/sheets.js:1207 package/contents/ui/sheets.js:1297
+#: package/contents/ui/sheets.js:1447
 msgid "Zoom In"
 msgstr ""
 
 #: package/contents/ui/sheets.js:67 package/contents/ui/sheets.js:130
 #: package/contents/ui/sheets.js:340 package/contents/ui/sheets.js:754
-#: package/contents/ui/sheets.js:825 package/contents/ui/sheets.js:896
-#: package/contents/ui/sheets.js:1015 package/contents/ui/sheets.js:1053
-#: package/contents/ui/sheets.js:1087 package/contents/ui/sheets.js:1113
-#: package/contents/ui/sheets.js:1134 package/contents/ui/sheets.js:1173
-#: package/contents/ui/sheets.js:1199 package/contents/ui/sheets.js:1289
-#: package/contents/ui/sheets.js:1439
+#: package/contents/ui/sheets.js:830 package/contents/ui/sheets.js:901
+#: package/contents/ui/sheets.js:1024 package/contents/ui/sheets.js:1062
+#: package/contents/ui/sheets.js:1096 package/contents/ui/sheets.js:1122
+#: package/contents/ui/sheets.js:1143 package/contents/ui/sheets.js:1182
+#: package/contents/ui/sheets.js:1208 package/contents/ui/sheets.js:1298
+#: package/contents/ui/sheets.js:1448
 msgid "Zoom Out"
 msgstr ""
 
 #: package/contents/ui/sheets.js:68 package/contents/ui/sheets.js:131
-#: package/contents/ui/sheets.js:895 package/contents/ui/sheets.js:1016
-#: package/contents/ui/sheets.js:1054 package/contents/ui/sheets.js:1088
-#: package/contents/ui/sheets.js:1114 package/contents/ui/sheets.js:1174
-#: package/contents/ui/sheets.js:1200
+#: package/contents/ui/sheets.js:900 package/contents/ui/sheets.js:1025
+#: package/contents/ui/sheets.js:1063 package/contents/ui/sheets.js:1097
+#: package/contents/ui/sheets.js:1123 package/contents/ui/sheets.js:1183
+#: package/contents/ui/sheets.js:1209
 msgid "Reset Zoom"
 msgstr ""
 
@@ -383,10 +385,10 @@ msgstr ""
 #: package/contents/ui/sheets.js:202 package/contents/ui/sheets.js:259
 #: package/contents/ui/sheets.js:346 package/contents/ui/sheets.js:407
 #: package/contents/ui/sheets.js:467 package/contents/ui/sheets.js:513
-#: package/contents/ui/sheets.js:756 package/contents/ui/sheets.js:831
-#: package/contents/ui/sheets.js:1107 package/contents/ui/sheets.js:1145
-#: package/contents/ui/sheets.js:1201 package/contents/ui/sheets.js:1238
-#: package/contents/ui/sheets.js:1269
+#: package/contents/ui/sheets.js:756 package/contents/ui/sheets.js:836
+#: package/contents/ui/sheets.js:1116 package/contents/ui/sheets.js:1154
+#: package/contents/ui/sheets.js:1210 package/contents/ui/sheets.js:1247
+#: package/contents/ui/sheets.js:1278
 msgid "Full Screen"
 msgstr ""
 
@@ -403,7 +405,7 @@ msgid "Take Screenshot"
 msgstr ""
 
 #: package/contents/ui/sheets.js:73 package/contents/ui/sheets.js:133
-#: package/contents/ui/sheets.js:1109
+#: package/contents/ui/sheets.js:1118
 msgid "Caret Browsing"
 msgstr ""
 
@@ -414,8 +416,8 @@ msgstr ""
 #: package/contents/ui/sheets.js:75 package/contents/ui/sheets.js:135
 #: package/contents/ui/sheets.js:161 package/contents/ui/sheets.js:214
 #: package/contents/ui/sheets.js:273 package/contents/ui/sheets.js:560
-#: package/contents/ui/sheets.js:981 package/contents/ui/sheets.js:1099
-#: package/contents/ui/sheets.js:1435
+#: package/contents/ui/sheets.js:990 package/contents/ui/sheets.js:1108
+#: package/contents/ui/sheets.js:1444
 msgid "Print"
 msgstr ""
 
@@ -515,7 +517,7 @@ msgstr ""
 msgid "Clear Browsing Data"
 msgstr ""
 
-#: package/contents/ui/sheets.js:145 package/contents/ui/sheets.js:1385
+#: package/contents/ui/sheets.js:145 package/contents/ui/sheets.js:1394
 msgid "Main Menu"
 msgstr ""
 
@@ -526,27 +528,27 @@ msgstr ""
 
 #: package/contents/ui/sheets.js:158 package/contents/ui/sheets.js:211
 #: package/contents/ui/sheets.js:270 package/contents/ui/sheets.js:311
-#: package/contents/ui/sheets.js:781 package/contents/ui/sheets.js:840
-#: package/contents/ui/sheets.js:979 package/contents/ui/sheets.js:1024
-#: package/contents/ui/sheets.js:1097 package/contents/ui/sheets.js:1155
-#: package/contents/ui/sheets.js:1396
+#: package/contents/ui/sheets.js:786 package/contents/ui/sheets.js:845
+#: package/contents/ui/sheets.js:988 package/contents/ui/sheets.js:1033
+#: package/contents/ui/sheets.js:1106 package/contents/ui/sheets.js:1164
+#: package/contents/ui/sheets.js:1405
 msgid "Open"
 msgstr ""
 
 #: package/contents/ui/sheets.js:159 package/contents/ui/sheets.js:212
 #: package/contents/ui/sheets.js:271 package/contents/ui/sheets.js:313
-#: package/contents/ui/sheets.js:712 package/contents/ui/sheets.js:783
-#: package/contents/ui/sheets.js:841 package/contents/ui/sheets.js:980
-#: package/contents/ui/sheets.js:1157 package/contents/ui/sheets.js:1259
-#: package/contents/ui/sheets.js:1280 package/contents/ui/sheets.js:1432
+#: package/contents/ui/sheets.js:712 package/contents/ui/sheets.js:788
+#: package/contents/ui/sheets.js:846 package/contents/ui/sheets.js:989
+#: package/contents/ui/sheets.js:1166 package/contents/ui/sheets.js:1268
+#: package/contents/ui/sheets.js:1289 package/contents/ui/sheets.js:1441
 msgid "Save"
 msgstr ""
 
 #: package/contents/ui/sheets.js:160 package/contents/ui/sheets.js:213
 #: package/contents/ui/sheets.js:272 package/contents/ui/sheets.js:314
-#: package/contents/ui/sheets.js:713 package/contents/ui/sheets.js:784
-#: package/contents/ui/sheets.js:842 package/contents/ui/sheets.js:1158
-#: package/contents/ui/sheets.js:1433
+#: package/contents/ui/sheets.js:713 package/contents/ui/sheets.js:789
+#: package/contents/ui/sheets.js:847 package/contents/ui/sheets.js:1167
+#: package/contents/ui/sheets.js:1442
 msgid "Save As"
 msgstr ""
 
@@ -560,43 +562,43 @@ msgstr ""
 
 #: package/contents/ui/sheets.js:164 package/contents/ui/sheets.js:216
 #: package/contents/ui/sheets.js:274 package/contents/ui/sheets.js:730
-#: package/contents/ui/sheets.js:985 package/contents/ui/sheets.js:1100
-#: package/contents/ui/sheets.js:1163 package/contents/ui/sheets.js:1195
-#: package/contents/ui/sheets.js:1261 package/contents/ui/sheets.js:1281
-#: package/contents/ui/sheets.js:1399
+#: package/contents/ui/sheets.js:994 package/contents/ui/sheets.js:1109
+#: package/contents/ui/sheets.js:1172 package/contents/ui/sheets.js:1204
+#: package/contents/ui/sheets.js:1270 package/contents/ui/sheets.js:1290
+#: package/contents/ui/sheets.js:1408
 msgid "Find"
 msgstr ""
 
 #: package/contents/ui/sheets.js:165 package/contents/ui/sheets.js:217
-#: package/contents/ui/sheets.js:275 package/contents/ui/sheets.js:986
-#: package/contents/ui/sheets.js:1164 package/contents/ui/sheets.js:1282
+#: package/contents/ui/sheets.js:275 package/contents/ui/sheets.js:995
+#: package/contents/ui/sheets.js:1173 package/contents/ui/sheets.js:1291
 msgid "Find and Replace"
 msgstr ""
 
 #: package/contents/ui/sheets.js:166 package/contents/ui/sheets.js:218
-#: package/contents/ui/sheets.js:296 package/contents/ui/sheets.js:1285
+#: package/contents/ui/sheets.js:296 package/contents/ui/sheets.js:1294
 msgid "Paste Special"
 msgstr ""
 
 #: package/contents/ui/sheets.js:167 package/contents/ui/sheets.js:219
-#: package/contents/ui/sheets.js:1012
+#: package/contents/ui/sheets.js:1021
 msgid "Paste Unformatted Text"
 msgstr ""
 
 #: package/contents/ui/sheets.js:168 package/contents/ui/sheets.js:233
 #: package/contents/ui/sheets.js:292 package/contents/ui/sheets.js:612
-#: package/contents/ui/sheets.js:667 package/contents/ui/sheets.js:989
+#: package/contents/ui/sheets.js:667 package/contents/ui/sheets.js:998
 msgid "Bold"
 msgstr ""
 
 #: package/contents/ui/sheets.js:169 package/contents/ui/sheets.js:234
 #: package/contents/ui/sheets.js:293 package/contents/ui/sheets.js:668
-#: package/contents/ui/sheets.js:990
+#: package/contents/ui/sheets.js:999
 msgid "Italic"
 msgstr ""
 
 #: package/contents/ui/sheets.js:170 package/contents/ui/sheets.js:235
-#: package/contents/ui/sheets.js:294 package/contents/ui/sheets.js:991
+#: package/contents/ui/sheets.js:294 package/contents/ui/sheets.js:1000
 msgid "Underline"
 msgstr ""
 
@@ -604,21 +606,21 @@ msgstr ""
 msgid "Double Underline"
 msgstr ""
 
-#: package/contents/ui/sheets.js:172 package/contents/ui/sheets.js:993
+#: package/contents/ui/sheets.js:172 package/contents/ui/sheets.js:1002
 msgid "Superscript"
 msgstr ""
 
-#: package/contents/ui/sheets.js:173 package/contents/ui/sheets.js:994
+#: package/contents/ui/sheets.js:173 package/contents/ui/sheets.js:1003
 msgid "Subscript"
 msgstr ""
 
-#: package/contents/ui/sheets.js:174 package/contents/ui/sheets.js:998
-#: package/contents/ui/sheets.js:1232
+#: package/contents/ui/sheets.js:174 package/contents/ui/sheets.js:1007
+#: package/contents/ui/sheets.js:1241
 msgid "Increase Font Size"
 msgstr ""
 
-#: package/contents/ui/sheets.js:175 package/contents/ui/sheets.js:999
-#: package/contents/ui/sheets.js:1233
+#: package/contents/ui/sheets.js:175 package/contents/ui/sheets.js:1008
+#: package/contents/ui/sheets.js:1242
 msgid "Decrease Font Size"
 msgstr ""
 
@@ -639,19 +641,19 @@ msgstr ""
 msgid "Body Text Style"
 msgstr ""
 
-#: package/contents/ui/sheets.js:180 package/contents/ui/sheets.js:1000
+#: package/contents/ui/sheets.js:180 package/contents/ui/sheets.js:1009
 msgid "Align Left"
 msgstr ""
 
-#: package/contents/ui/sheets.js:181 package/contents/ui/sheets.js:1001
+#: package/contents/ui/sheets.js:181 package/contents/ui/sheets.js:1010
 msgid "Center"
 msgstr ""
 
-#: package/contents/ui/sheets.js:182 package/contents/ui/sheets.js:1002
+#: package/contents/ui/sheets.js:182 package/contents/ui/sheets.js:1011
 msgid "Align Right"
 msgstr ""
 
-#: package/contents/ui/sheets.js:183 package/contents/ui/sheets.js:1003
+#: package/contents/ui/sheets.js:183 package/contents/ui/sheets.js:1012
 msgid "Justify"
 msgstr ""
 
@@ -663,7 +665,7 @@ msgstr ""
 msgid "Unordered List"
 msgstr ""
 
-#: package/contents/ui/sheets.js:186 package/contents/ui/sheets.js:1006
+#: package/contents/ui/sheets.js:186 package/contents/ui/sheets.js:1015
 msgid "Insert Page Break"
 msgstr ""
 
@@ -671,11 +673,11 @@ msgstr ""
 msgid "Insert Table"
 msgstr ""
 
-#: package/contents/ui/sheets.js:188 package/contents/ui/sheets.js:1007
+#: package/contents/ui/sheets.js:188 package/contents/ui/sheets.js:1016
 msgid "Insert Hyperlink"
 msgstr ""
 
-#: package/contents/ui/sheets.js:189 package/contents/ui/sheets.js:988
+#: package/contents/ui/sheets.js:189 package/contents/ui/sheets.js:997
 msgid "Insert Comment"
 msgstr ""
 
@@ -683,7 +685,7 @@ msgstr ""
 msgid "Insert No-break Space"
 msgstr ""
 
-#: package/contents/ui/sheets.js:191 package/contents/ui/sheets.js:1103
+#: package/contents/ui/sheets.js:191 package/contents/ui/sheets.js:1112
 msgid "Go to Page"
 msgstr ""
 
@@ -727,7 +729,7 @@ msgstr ""
 msgid "Sidebar"
 msgstr ""
 
-#: package/contents/ui/sheets.js:201 package/contents/ui/sheets.js:1013
+#: package/contents/ui/sheets.js:201 package/contents/ui/sheets.js:1022
 msgid "Formatting Marks"
 msgstr ""
 
@@ -816,12 +818,12 @@ msgid "Delete Cells"
 msgstr ""
 
 #: package/contents/ui/sheets.js:245 package/contents/ui/sheets.js:286
-#: package/contents/ui/sheets.js:804
+#: package/contents/ui/sheets.js:809
 msgid "Group"
 msgstr ""
 
 #: package/contents/ui/sheets.js:246 package/contents/ui/sheets.js:287
-#: package/contents/ui/sheets.js:805
+#: package/contents/ui/sheets.js:810
 msgid "Ungroup"
 msgstr ""
 
@@ -897,9 +899,9 @@ msgstr ""
 msgid "Text Box"
 msgstr ""
 
-#: package/contents/ui/sheets.js:284 package/contents/ui/sheets.js:802
-#: package/contents/ui/sheets.js:851 package/contents/ui/sheets.js:884
-#: package/contents/ui/sheets.js:1284
+#: package/contents/ui/sheets.js:284 package/contents/ui/sheets.js:807
+#: package/contents/ui/sheets.js:856 package/contents/ui/sheets.js:889
+#: package/contents/ui/sheets.js:1293
 msgid "Duplicate"
 msgstr ""
 
@@ -935,7 +937,7 @@ msgstr ""
 msgid "Open as Layers"
 msgstr ""
 
-#: package/contents/ui/sheets.js:315 package/contents/ui/sheets.js:785
+#: package/contents/ui/sheets.js:315 package/contents/ui/sheets.js:790
 msgid "Export"
 msgstr ""
 
@@ -971,16 +973,16 @@ msgstr ""
 msgid "Swap Colors"
 msgstr ""
 
-#: package/contents/ui/sheets.js:324 package/contents/ui/sheets.js:891
-#: package/contents/ui/sheets.js:1402
+#: package/contents/ui/sheets.js:324 package/contents/ui/sheets.js:896
+#: package/contents/ui/sheets.js:1411
 msgid "Select All"
 msgstr ""
 
-#: package/contents/ui/sheets.js:325 package/contents/ui/sheets.js:1403
+#: package/contents/ui/sheets.js:325 package/contents/ui/sheets.js:1412
 msgid "Select None"
 msgstr ""
 
-#: package/contents/ui/sheets.js:326 package/contents/ui/sheets.js:1046
+#: package/contents/ui/sheets.js:326 package/contents/ui/sheets.js:1055
 msgid "Invert Selection"
 msgstr ""
 
@@ -992,7 +994,7 @@ msgstr ""
 msgid "Duplicate Image"
 msgstr ""
 
-#: package/contents/ui/sheets.js:329 package/contents/ui/sheets.js:1140
+#: package/contents/ui/sheets.js:329 package/contents/ui/sheets.js:1149
 msgid "Image Properties"
 msgstr ""
 
@@ -1032,7 +1034,7 @@ msgstr ""
 msgid "Brushes Dialog"
 msgstr ""
 
-#: package/contents/ui/sheets.js:341 package/contents/ui/sheets.js:826
+#: package/contents/ui/sheets.js:341 package/contents/ui/sheets.js:831
 msgid "Zoom 1:1"
 msgstr ""
 
@@ -1120,15 +1122,15 @@ msgstr ""
 msgid "Tool: Warp Transform"
 msgstr ""
 
-#: package/contents/ui/sheets.js:364 package/contents/ui/sheets.js:798
+#: package/contents/ui/sheets.js:364 package/contents/ui/sheets.js:803
 msgid "Tool: Bucket Fill"
 msgstr ""
 
-#: package/contents/ui/sheets.js:365 package/contents/ui/sheets.js:796
+#: package/contents/ui/sheets.js:365 package/contents/ui/sheets.js:801
 msgid "Tool: Gradient"
 msgstr ""
 
-#: package/contents/ui/sheets.js:366 package/contents/ui/sheets.js:792
+#: package/contents/ui/sheets.js:366 package/contents/ui/sheets.js:797
 msgid "Tool: Pencil"
 msgstr ""
 
@@ -1140,7 +1142,7 @@ msgstr ""
 msgid "Tool: Airbrush"
 msgstr ""
 
-#: package/contents/ui/sheets.js:369 package/contents/ui/sheets.js:799
+#: package/contents/ui/sheets.js:369 package/contents/ui/sheets.js:804
 msgid "Tool: Eraser"
 msgstr ""
 
@@ -1168,19 +1170,19 @@ msgstr ""
 msgid "Tool: Paths"
 msgstr ""
 
-#: package/contents/ui/sheets.js:376 package/contents/ui/sheets.js:795
+#: package/contents/ui/sheets.js:376 package/contents/ui/sheets.js:800
 msgid "Tool: Text"
 msgstr ""
 
-#: package/contents/ui/sheets.js:377 package/contents/ui/sheets.js:797
+#: package/contents/ui/sheets.js:377 package/contents/ui/sheets.js:802
 msgid "Tool: Color Picker"
 msgstr ""
 
-#: package/contents/ui/sheets.js:378 package/contents/ui/sheets.js:801
+#: package/contents/ui/sheets.js:378 package/contents/ui/sheets.js:806
 msgid "Tool: Measure"
 msgstr ""
 
-#: package/contents/ui/sheets.js:379 package/contents/ui/sheets.js:800
+#: package/contents/ui/sheets.js:379 package/contents/ui/sheets.js:805
 msgid "Tool: Zoom"
 msgstr ""
 
@@ -1638,7 +1640,7 @@ msgstr ""
 msgid "Saved Files"
 msgstr ""
 
-#: package/contents/ui/sheets.js:558
+#: package/contents/ui/sheets.js:558 package/contents/ui/sheets.js:767
 msgid "Reopen Last Closed Tab"
 msgstr ""
 
@@ -1648,7 +1650,7 @@ msgstr ""
 
 #: package/contents/ui/sheets.js:569 package/contents/ui/sheets.js:609
 #: package/contents/ui/sheets.js:643 package/contents/ui/sheets.js:680
-#: package/contents/ui/sheets.js:839 package/contents/ui/sheets.js:963
+#: package/contents/ui/sheets.js:844 package/contents/ui/sheets.js:972
 msgid "Search"
 msgstr ""
 
@@ -1696,7 +1698,7 @@ msgstr ""
 msgid "Lock"
 msgstr ""
 
-#: package/contents/ui/sheets.js:581 package/contents/ui/sheets.js:935
+#: package/contents/ui/sheets.js:581
 msgid "Minimize"
 msgstr ""
 
@@ -1740,13 +1742,13 @@ msgstr ""
 msgid "Last Server or Direct Messages"
 msgstr ""
 
-#: package/contents/ui/sheets.js:603 package/contents/ui/sheets.js:1033
-#: package/contents/ui/sheets.js:1071
+#: package/contents/ui/sheets.js:603 package/contents/ui/sheets.js:1042
+#: package/contents/ui/sheets.js:1080
 msgid "Go Back"
 msgstr ""
 
-#: package/contents/ui/sheets.js:604 package/contents/ui/sheets.js:1034
-#: package/contents/ui/sheets.js:1072
+#: package/contents/ui/sheets.js:604 package/contents/ui/sheets.js:1043
+#: package/contents/ui/sheets.js:1081
 msgid "Go Forward"
 msgstr ""
 
@@ -1775,7 +1777,7 @@ msgid "Member List (Underline While Writing)"
 msgstr ""
 
 #: package/contents/ui/sheets.js:613 package/contents/ui/sheets.js:669
-#: package/contents/ui/sheets.js:992
+#: package/contents/ui/sheets.js:1001
 msgid "Strikethrough"
 msgstr ""
 
@@ -1860,7 +1862,7 @@ msgid "Soundboard"
 msgstr ""
 
 #: package/contents/ui/sheets.js:634 package/contents/ui/sheets.js:718
-#: package/contents/ui/sheets.js:968
+#: package/contents/ui/sheets.js:977
 msgid "Keyboard Shortcuts"
 msgstr ""
 
@@ -1949,7 +1951,7 @@ msgid "Edit the Last Message"
 msgstr ""
 
 #: package/contents/ui/sheets.js:670 package/contents/ui/sheets.js:697
-#: package/contents/ui/sheets.js:717 package/contents/ui/sheets.js:969
+#: package/contents/ui/sheets.js:717 package/contents/ui/sheets.js:978
 msgid "Settings"
 msgstr ""
 
@@ -2018,7 +2020,7 @@ msgid "Log Out of Spotify"
 msgstr ""
 
 #: package/contents/ui/sheets.js:706 package/contents/ui/sheets.js:764
-#: package/contents/ui/sheets.js:779 package/contents/ui/sheets.js:1209
+#: package/contents/ui/sheets.js:784 package/contents/ui/sheets.js:1218
 msgid "Command Palette"
 msgstr ""
 
@@ -2074,8 +2076,8 @@ msgstr ""
 msgid "Problems"
 msgstr ""
 
-#: package/contents/ui/sheets.js:726 package/contents/ui/sheets.js:1049
-#: package/contents/ui/sheets.js:1108 package/contents/ui/sheets.js:1406
+#: package/contents/ui/sheets.js:726 package/contents/ui/sheets.js:1058
+#: package/contents/ui/sheets.js:1117 package/contents/ui/sheets.js:1415
 msgid "Show or Hide the Side Bar"
 msgstr ""
 
@@ -2091,12 +2093,12 @@ msgstr ""
 msgid "New Terminal"
 msgstr ""
 
-#: package/contents/ui/sheets.js:731 package/contents/ui/sheets.js:1264
+#: package/contents/ui/sheets.js:731 package/contents/ui/sheets.js:1273
 msgid "Replace"
 msgstr ""
 
-#: package/contents/ui/sheets.js:732 package/contents/ui/sheets.js:1165
-#: package/contents/ui/sheets.js:1265
+#: package/contents/ui/sheets.js:732 package/contents/ui/sheets.js:1174
+#: package/contents/ui/sheets.js:1274
 msgid "Go to Line"
 msgstr ""
 
@@ -2136,15 +2138,15 @@ msgstr ""
 msgid "Toggle Block Comment"
 msgstr ""
 
-#: package/contents/ui/sheets.js:742 package/contents/ui/sheets.js:1169
+#: package/contents/ui/sheets.js:742 package/contents/ui/sheets.js:1178
 msgid "Move Line Up"
 msgstr ""
 
-#: package/contents/ui/sheets.js:743 package/contents/ui/sheets.js:1170
+#: package/contents/ui/sheets.js:743 package/contents/ui/sheets.js:1179
 msgid "Move Line Down"
 msgstr ""
 
-#: package/contents/ui/sheets.js:744 package/contents/ui/sheets.js:1167
+#: package/contents/ui/sheets.js:744 package/contents/ui/sheets.js:1176
 msgid "Delete Line"
 msgstr ""
 
@@ -2184,1333 +2186,1353 @@ msgstr ""
 msgid "Zen Mode"
 msgstr ""
 
-#: package/contents/ui/sheets.js:767
+#: package/contents/ui/sheets.js:772
 msgid "Search in All Notes"
 msgstr ""
 
-#: package/contents/ui/sheets.js:768
+#: package/contents/ui/sheets.js:773
 msgid "Paste Without Formatting"
 msgstr ""
 
-#: package/contents/ui/sheets.js:769
+#: package/contents/ui/sheets.js:774
 msgid "Delete the Current Line"
 msgstr ""
 
-#: package/contents/ui/sheets.js:770
+#: package/contents/ui/sheets.js:775
 msgid "Go to Start of Note"
 msgstr ""
 
-#: package/contents/ui/sheets.js:771
+#: package/contents/ui/sheets.js:776
 msgid "Go to End of Note"
 msgstr ""
 
-#: package/contents/ui/sheets.js:780 package/contents/ui/sheets.js:1153
+#: package/contents/ui/sheets.js:785 package/contents/ui/sheets.js:1162
 msgid "New Document"
 msgstr ""
 
-#: package/contents/ui/sheets.js:782
+#: package/contents/ui/sheets.js:787
 msgid "Import"
 msgstr ""
 
-#: package/contents/ui/sheets.js:786
+#: package/contents/ui/sheets.js:791
 msgid "Tool: Select"
 msgstr ""
 
-#: package/contents/ui/sheets.js:787
+#: package/contents/ui/sheets.js:792
 msgid "Tool: Nodes"
 msgstr ""
 
-#: package/contents/ui/sheets.js:788
+#: package/contents/ui/sheets.js:793
 msgid "Tool: Rectangle"
 msgstr ""
 
-#: package/contents/ui/sheets.js:789
+#: package/contents/ui/sheets.js:794
 msgid "Tool: Ellipse"
 msgstr ""
 
-#: package/contents/ui/sheets.js:790
+#: package/contents/ui/sheets.js:795
 msgid "Tool: Star"
 msgstr ""
 
-#: package/contents/ui/sheets.js:791
+#: package/contents/ui/sheets.js:796
 msgid "Tool: Spiral"
 msgstr ""
 
-#: package/contents/ui/sheets.js:793
+#: package/contents/ui/sheets.js:798
 msgid "Tool: Pen"
 msgstr ""
 
-#: package/contents/ui/sheets.js:794
+#: package/contents/ui/sheets.js:799
 msgid "Tool: Calligraphy"
 msgstr ""
 
-#: package/contents/ui/sheets.js:803
+#: package/contents/ui/sheets.js:808
 msgid "Clone"
 msgstr ""
 
-#: package/contents/ui/sheets.js:806
+#: package/contents/ui/sheets.js:811
 msgid "Raise to Top"
 msgstr ""
 
-#: package/contents/ui/sheets.js:807
+#: package/contents/ui/sheets.js:812
 msgid "Raise"
 msgstr ""
 
-#: package/contents/ui/sheets.js:808
+#: package/contents/ui/sheets.js:813
 msgid "Lower"
 msgstr ""
 
-#: package/contents/ui/sheets.js:809
+#: package/contents/ui/sheets.js:814
 msgid "Lower to Bottom"
 msgstr ""
 
-#: package/contents/ui/sheets.js:810
+#: package/contents/ui/sheets.js:815
 msgid "Flip Horizontally"
 msgstr ""
 
-#: package/contents/ui/sheets.js:811
+#: package/contents/ui/sheets.js:816
 msgid "Flip Vertically"
 msgstr ""
 
-#: package/contents/ui/sheets.js:812
+#: package/contents/ui/sheets.js:817
 msgid "Object to Path"
 msgstr ""
 
-#: package/contents/ui/sheets.js:813
+#: package/contents/ui/sheets.js:818
 msgid "Stroke to Path"
 msgstr ""
 
-#: package/contents/ui/sheets.js:814
+#: package/contents/ui/sheets.js:819
 msgid "Path Union"
 msgstr ""
 
-#: package/contents/ui/sheets.js:815
+#: package/contents/ui/sheets.js:820
 msgid "Path Difference"
 msgstr ""
 
-#: package/contents/ui/sheets.js:816
+#: package/contents/ui/sheets.js:821
 msgid "Fill and Stroke"
 msgstr ""
 
-#: package/contents/ui/sheets.js:817
+#: package/contents/ui/sheets.js:822
 msgid "Align and Distribute"
 msgstr ""
 
-#: package/contents/ui/sheets.js:818
+#: package/contents/ui/sheets.js:823
 msgid "Layers and Objects"
 msgstr ""
 
-#: package/contents/ui/sheets.js:819
+#: package/contents/ui/sheets.js:824
 msgid "Transform"
 msgstr ""
 
-#: package/contents/ui/sheets.js:820
+#: package/contents/ui/sheets.js:825
 msgid "Text and Font"
 msgstr ""
 
-#: package/contents/ui/sheets.js:821 package/contents/ui/sheets.js:1119
-#: package/contents/ui/sheets.js:1175
+#: package/contents/ui/sheets.js:826 package/contents/ui/sheets.js:1128
+#: package/contents/ui/sheets.js:1184
 msgid "Document Properties"
 msgstr ""
 
-#: package/contents/ui/sheets.js:822 package/contents/ui/sheets.js:871
-#: package/contents/ui/sheets.js:1176 package/contents/ui/sheets.js:1268
-#: package/contents/ui/sheets.js:1300 package/contents/ui/sheets.js:1386
-#: package/contents/ui/sheets.js:1440
+#: package/contents/ui/sheets.js:827 package/contents/ui/sheets.js:876
+#: package/contents/ui/sheets.js:1185 package/contents/ui/sheets.js:1277
+#: package/contents/ui/sheets.js:1309 package/contents/ui/sheets.js:1395
+#: package/contents/ui/sheets.js:1449
 msgid "Preferences"
 msgstr ""
 
-#: package/contents/ui/sheets.js:823
+#: package/contents/ui/sheets.js:828
 msgid "Toggle Snapping"
 msgstr ""
 
-#: package/contents/ui/sheets.js:827 package/contents/ui/sheets.js:897
-#: package/contents/ui/sheets.js:1287
+#: package/contents/ui/sheets.js:832 package/contents/ui/sheets.js:902
+#: package/contents/ui/sheets.js:1296
 msgid "Zoom to Selection"
 msgstr ""
 
-#: package/contents/ui/sheets.js:828
+#: package/contents/ui/sheets.js:833
 msgid "Zoom to Drawing"
 msgstr ""
 
-#: package/contents/ui/sheets.js:829
+#: package/contents/ui/sheets.js:834
 msgid "Zoom to Page"
 msgstr ""
 
-#: package/contents/ui/sheets.js:830
+#: package/contents/ui/sheets.js:835
 msgid "Display Mode"
 msgstr ""
 
-#: package/contents/ui/sheets.js:843
+#: package/contents/ui/sheets.js:848
 msgid "Move"
 msgstr ""
 
-#: package/contents/ui/sheets.js:844
+#: package/contents/ui/sheets.js:849
 msgid "Rotate"
 msgstr ""
 
-#: package/contents/ui/sheets.js:845
+#: package/contents/ui/sheets.js:850
 msgid "Scale"
 msgstr ""
 
-#: package/contents/ui/sheets.js:846
+#: package/contents/ui/sheets.js:851
 msgid "Reset Location"
 msgstr ""
 
-#: package/contents/ui/sheets.js:847
+#: package/contents/ui/sheets.js:852
 msgid "Reset Rotation"
 msgstr ""
 
-#: package/contents/ui/sheets.js:848
+#: package/contents/ui/sheets.js:853
 msgid "Reset Scale"
 msgstr ""
 
-#: package/contents/ui/sheets.js:849
+#: package/contents/ui/sheets.js:854
 msgid "Add an Object"
 msgstr ""
 
-#: package/contents/ui/sheets.js:850 package/contents/ui/sheets.js:1401
+#: package/contents/ui/sheets.js:855 package/contents/ui/sheets.js:1410
 msgid "Delete"
 msgstr ""
 
-#: package/contents/ui/sheets.js:852
+#: package/contents/ui/sheets.js:857
 msgid "Duplicate Linked"
 msgstr ""
 
-#: package/contents/ui/sheets.js:853
+#: package/contents/ui/sheets.js:858
 msgid "Join"
 msgstr ""
 
-#: package/contents/ui/sheets.js:854
+#: package/contents/ui/sheets.js:859
 msgid "Set Parent"
 msgstr ""
 
-#: package/contents/ui/sheets.js:855
+#: package/contents/ui/sheets.js:860
 msgid "Clear Parent"
 msgstr ""
 
-#: package/contents/ui/sheets.js:856
+#: package/contents/ui/sheets.js:861
 msgid "Select Linked"
 msgstr ""
 
-#: package/contents/ui/sheets.js:857
+#: package/contents/ui/sheets.js:862
 msgid "Select Grouped"
 msgstr ""
 
-#: package/contents/ui/sheets.js:858
+#: package/contents/ui/sheets.js:863
 msgid "New Collection"
 msgstr ""
 
-#: package/contents/ui/sheets.js:859
+#: package/contents/ui/sheets.js:864
 msgid "Insert Keyframe"
 msgstr ""
 
-#: package/contents/ui/sheets.js:860
+#: package/contents/ui/sheets.js:865
 msgid "Object or Edit Mode"
 msgstr ""
 
-#: package/contents/ui/sheets.js:861
+#: package/contents/ui/sheets.js:866
 msgid "Local View"
 msgstr ""
 
-#: package/contents/ui/sheets.js:862
+#: package/contents/ui/sheets.js:867
 msgid "View All"
 msgstr ""
 
-#: package/contents/ui/sheets.js:863
+#: package/contents/ui/sheets.js:868
 msgid "Maximize the Editor"
 msgstr ""
 
-#: package/contents/ui/sheets.js:864
+#: package/contents/ui/sheets.js:869
 msgid "Next Workspace"
 msgstr ""
 
-#: package/contents/ui/sheets.js:865
+#: package/contents/ui/sheets.js:870
 msgid "Previous Workspace"
 msgstr ""
 
-#: package/contents/ui/sheets.js:866
+#: package/contents/ui/sheets.js:871
 msgid "Repeat Last"
 msgstr ""
 
-#: package/contents/ui/sheets.js:867
+#: package/contents/ui/sheets.js:872
 msgid "Adjust Last Operation"
 msgstr ""
 
-#: package/contents/ui/sheets.js:868
+#: package/contents/ui/sheets.js:873
 msgid "Render Image"
 msgstr ""
 
-#: package/contents/ui/sheets.js:869
+#: package/contents/ui/sheets.js:874
 msgid "Render Animation"
 msgstr ""
 
-#: package/contents/ui/sheets.js:870
+#: package/contents/ui/sheets.js:875
 msgid "Show the Render"
 msgstr ""
 
-#: package/contents/ui/sheets.js:880
+#: package/contents/ui/sheets.js:885
 msgid "New Project"
 msgstr ""
 
-#: package/contents/ui/sheets.js:881
+#: package/contents/ui/sheets.js:886
 msgid "Save Project"
 msgstr ""
 
-#: package/contents/ui/sheets.js:882
+#: package/contents/ui/sheets.js:887
 msgid "Import Audio"
 msgstr ""
 
-#: package/contents/ui/sheets.js:883
+#: package/contents/ui/sheets.js:888
 msgid "Export Audio"
 msgstr ""
 
-#: package/contents/ui/sheets.js:885
+#: package/contents/ui/sheets.js:890
 msgid "Silence Audio"
 msgstr ""
 
-#: package/contents/ui/sheets.js:886
+#: package/contents/ui/sheets.js:891
 msgid "Split Clip"
 msgstr ""
 
-#: package/contents/ui/sheets.js:887
+#: package/contents/ui/sheets.js:892
 msgid "Cut and Leave Gap"
 msgstr ""
 
-#: package/contents/ui/sheets.js:888
+#: package/contents/ui/sheets.js:893
 msgid "Delete and Leave Gap"
 msgstr ""
 
-#: package/contents/ui/sheets.js:889
+#: package/contents/ui/sheets.js:894
 msgid "Add Label at Selection"
 msgstr ""
 
-#: package/contents/ui/sheets.js:890
+#: package/contents/ui/sheets.js:895
 msgid "Add Label at Playback Position"
 msgstr ""
 
-#: package/contents/ui/sheets.js:892
+#: package/contents/ui/sheets.js:897
 msgid "Select from Track Start to Cursor"
 msgstr ""
 
-#: package/contents/ui/sheets.js:893
+#: package/contents/ui/sheets.js:898
 msgid "Select from Cursor to Track End"
 msgstr ""
 
-#: package/contents/ui/sheets.js:898
+#: package/contents/ui/sheets.js:903
 msgid "Fit Project to Width"
 msgstr ""
 
-#: package/contents/ui/sheets.js:899
+#: package/contents/ui/sheets.js:904
 msgid "Fit Project to Height"
 msgstr ""
 
-#: package/contents/ui/sheets.js:900
-msgid "Play Once or Stop"
-msgstr ""
-
-#: package/contents/ui/sheets.js:901
-msgid "Punch and Roll Record"
-msgstr ""
-
-#: package/contents/ui/sheets.js:902
-msgid "Timer Record"
-msgstr ""
-
-#: package/contents/ui/sheets.js:903
-msgid "Set Loop to Selection"
-msgstr ""
-
-#: package/contents/ui/sheets.js:904
-msgid "Clear Loop"
-msgstr ""
-
 #: package/contents/ui/sheets.js:905
-msgid "Go to Project Start"
+msgid "Play or Stop"
 msgstr ""
 
 #: package/contents/ui/sheets.js:906
-msgid "Go to Project End"
+msgid "Play Once or Stop"
 msgstr ""
 
 #: package/contents/ui/sheets.js:907
-msgid "Mute or Unmute Focused Track"
+msgid "Pause"
 msgstr ""
 
 #: package/contents/ui/sheets.js:908
-msgid "Solo Focused Track"
+msgid "Record Audio"
 msgstr ""
 
 #: package/contents/ui/sheets.js:909
-msgid "Repeat Last Effect"
+msgid "Record on a New Track"
+msgstr ""
+
+#: package/contents/ui/sheets.js:910
+msgid "Punch and Roll Record"
+msgstr ""
+
+#: package/contents/ui/sheets.js:911
+msgid "Timer Record"
+msgstr ""
+
+#: package/contents/ui/sheets.js:912
+msgid "Turn Looping On or Off"
+msgstr ""
+
+#: package/contents/ui/sheets.js:913
+msgid "Set Loop to Selection"
+msgstr ""
+
+#: package/contents/ui/sheets.js:914
+msgid "Clear Loop"
+msgstr ""
+
+#: package/contents/ui/sheets.js:915
+msgid "Go to Project Start"
+msgstr ""
+
+#: package/contents/ui/sheets.js:916
+msgid "Go to Project End"
 msgstr ""
 
 #: package/contents/ui/sheets.js:917
-msgid "Add Torrent File"
+msgid "Mute or Unmute Focused Track"
 msgstr ""
 
 #: package/contents/ui/sheets.js:918
-msgid "Add Torrent Link"
+msgid "Solo Focused Track"
 msgstr ""
 
 #: package/contents/ui/sheets.js:919
-msgid "Create Torrent"
-msgstr ""
-
-#: package/contents/ui/sheets.js:920
-msgid "Start Torrent"
-msgstr ""
-
-#: package/contents/ui/sheets.js:921
-msgid "Stop Torrent"
-msgstr ""
-
-#: package/contents/ui/sheets.js:922
-msgid "Resume Session"
-msgstr ""
-
-#: package/contents/ui/sheets.js:923
-msgid "Pause Session"
-msgstr ""
-
-#: package/contents/ui/sheets.js:924
-msgid "Raise in Queue"
-msgstr ""
-
-#: package/contents/ui/sheets.js:925
-msgid "Lower in Queue"
-msgstr ""
-
-#: package/contents/ui/sheets.js:926
-msgid "Top of Queue"
+msgid "Repeat Last Effect"
 msgstr ""
 
 #: package/contents/ui/sheets.js:927
-msgid "Bottom of Queue"
+msgid "Add Torrent File"
 msgstr ""
 
 #: package/contents/ui/sheets.js:928
-msgid "Search or Filter"
+msgid "Add Torrent Link"
 msgstr ""
 
 #: package/contents/ui/sheets.js:929
-msgid "Transfers Tab"
+msgid "Create Torrent"
 msgstr ""
 
 #: package/contents/ui/sheets.js:930
-msgid "Search Tab"
+msgid "Start Torrent"
 msgstr ""
 
 #: package/contents/ui/sheets.js:931
-msgid "RSS Tab"
+msgid "Stop Torrent"
 msgstr ""
 
 #: package/contents/ui/sheets.js:932
-msgid "Execution Log Tab"
+msgid "Resume Session"
 msgstr ""
 
 #: package/contents/ui/sheets.js:933
-msgid "Statistics"
+msgid "Pause Session"
 msgstr ""
 
 #: package/contents/ui/sheets.js:934
-msgid "Options"
+msgid "Raise in Queue"
+msgstr ""
+
+#: package/contents/ui/sheets.js:935
+msgid "Lower in Queue"
+msgstr ""
+
+#: package/contents/ui/sheets.js:936
+msgid "Top of Queue"
+msgstr ""
+
+#: package/contents/ui/sheets.js:937
+msgid "Bottom of Queue"
+msgstr ""
+
+#: package/contents/ui/sheets.js:938
+msgid "Search or Filter"
+msgstr ""
+
+#: package/contents/ui/sheets.js:939
+msgid "Transfers Tab"
+msgstr ""
+
+#: package/contents/ui/sheets.js:940
+msgid "Search Tab"
+msgstr ""
+
+#: package/contents/ui/sheets.js:941
+msgid "RSS Tab"
+msgstr ""
+
+#: package/contents/ui/sheets.js:942
+msgid "Execution Log Tab"
+msgstr ""
+
+#: package/contents/ui/sheets.js:943
+msgid "Statistics"
 msgstr ""
 
 #: package/contents/ui/sheets.js:944
-msgid "Open Database"
-msgstr ""
-
-#: package/contents/ui/sheets.js:945
-msgid "New Database"
-msgstr ""
-
-#: package/contents/ui/sheets.js:946
-msgid "Save Database"
-msgstr ""
-
-#: package/contents/ui/sheets.js:947
-msgid "Close Database"
-msgstr ""
-
-#: package/contents/ui/sheets.js:948
-msgid "Lock Current Database"
-msgstr ""
-
-#: package/contents/ui/sheets.js:949
-msgid "Lock All Databases"
-msgstr ""
-
-#: package/contents/ui/sheets.js:950
-msgid "New Entry"
-msgstr ""
-
-#: package/contents/ui/sheets.js:951
-msgid "Edit Entry"
-msgstr ""
-
-#: package/contents/ui/sheets.js:952
-msgid "Clone Entry"
+msgid "Options"
 msgstr ""
 
 #: package/contents/ui/sheets.js:953
-msgid "Delete Entry"
+msgid "Open Database"
 msgstr ""
 
 #: package/contents/ui/sheets.js:954
-msgid "Copy Username"
+msgid "New Database"
 msgstr ""
 
 #: package/contents/ui/sheets.js:955
-msgid "Copy Password"
+msgid "Save Database"
 msgstr ""
 
 #: package/contents/ui/sheets.js:956
-msgid "Copy URL"
+msgid "Close Database"
 msgstr ""
 
 #: package/contents/ui/sheets.js:957
-msgid "Open URL"
+msgid "Lock Current Database"
 msgstr ""
 
 #: package/contents/ui/sheets.js:958
-msgid "Copy TOTP"
+msgid "Lock All Databases"
 msgstr ""
 
 #: package/contents/ui/sheets.js:959
-msgid "Show TOTP"
+msgid "New Entry"
 msgstr ""
 
 #: package/contents/ui/sheets.js:960
-msgid "Auto-Type"
+msgid "Edit Entry"
 msgstr ""
 
 #: package/contents/ui/sheets.js:961
-msgid "Show or Hide Passwords"
+msgid "Clone Entry"
 msgstr ""
 
 #: package/contents/ui/sheets.js:962
-msgid "Show or Hide Usernames"
+msgid "Delete Entry"
+msgstr ""
+
+#: package/contents/ui/sheets.js:963
+msgid "Copy Username"
 msgstr ""
 
 #: package/contents/ui/sheets.js:964
-msgid "Clear Search"
+msgid "Copy Password"
 msgstr ""
 
 #: package/contents/ui/sheets.js:965
-msgid "Next Database"
+msgid "Copy URL"
 msgstr ""
 
 #: package/contents/ui/sheets.js:966
-msgid "Previous Database"
+msgid "Open URL"
 msgstr ""
 
 #: package/contents/ui/sheets.js:967
+msgid "Copy TOTP"
+msgstr ""
+
+#: package/contents/ui/sheets.js:968
+msgid "Show TOTP"
+msgstr ""
+
+#: package/contents/ui/sheets.js:969
+msgid "Auto-Type"
+msgstr ""
+
+#: package/contents/ui/sheets.js:970
+msgid "Show or Hide Passwords"
+msgstr ""
+
+#: package/contents/ui/sheets.js:971
+msgid "Show or Hide Usernames"
+msgstr ""
+
+#: package/contents/ui/sheets.js:973
+msgid "Clear Search"
+msgstr ""
+
+#: package/contents/ui/sheets.js:974
+msgid "Next Database"
+msgstr ""
+
+#: package/contents/ui/sheets.js:975
+msgid "Previous Database"
+msgstr ""
+
+#: package/contents/ui/sheets.js:976
 msgid "Database Reports"
 msgstr ""
 
-#: package/contents/ui/sheets.js:978
+#: package/contents/ui/sheets.js:987
 msgid "File Panel"
 msgstr ""
 
-#: package/contents/ui/sheets.js:984
+#: package/contents/ui/sheets.js:993
 msgid "Close File"
 msgstr ""
 
-#: package/contents/ui/sheets.js:987
+#: package/contents/ui/sheets.js:996
 msgid "Comments Panel"
 msgstr ""
 
-#: package/contents/ui/sheets.js:995
+#: package/contents/ui/sheets.js:1004
 msgid "Heading 1 to 3"
 msgstr ""
 
-#: package/contents/ui/sheets.js:996
+#: package/contents/ui/sheets.js:1005
 msgid "Bulleted List"
 msgstr ""
 
-#: package/contents/ui/sheets.js:997
+#: package/contents/ui/sheets.js:1006
 msgid "Clear Formatting"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1004
+#: package/contents/ui/sheets.js:1013
 msgid "Increase Indent"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1005
+#: package/contents/ui/sheets.js:1014
 msgid "Decrease Indent"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1008
+#: package/contents/ui/sheets.js:1017
 msgid "Insert Footnote"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1009
+#: package/contents/ui/sheets.js:1018
 msgid "Insert Equation"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1010
+#: package/contents/ui/sheets.js:1019
 msgid "Copy Style"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1011
+#: package/contents/ui/sheets.js:1020
 msgid "Apply Style"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1025
+#: package/contents/ui/sheets.js:1034
 msgid "Open in New Tab"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1026
+#: package/contents/ui/sheets.js:1035
 msgid "Open in New Window"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1028
+#: package/contents/ui/sheets.js:1037
 msgid "Close Window or Tab"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1029 package/contents/ui/sheets.js:1160
+#: package/contents/ui/sheets.js:1038 package/contents/ui/sheets.js:1169
 msgid "Restore Closed Tab"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1030
+#: package/contents/ui/sheets.js:1039
 msgid "Show All Tabs"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1035 package/contents/ui/sheets.js:1073
+#: package/contents/ui/sheets.js:1044 package/contents/ui/sheets.js:1082
 msgid "Parent Folder"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1036 package/contents/ui/sheets.js:1074
+#: package/contents/ui/sheets.js:1045 package/contents/ui/sheets.js:1083
 msgid "Home Folder"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1037 package/contents/ui/sheets.js:1075
+#: package/contents/ui/sheets.js:1046 package/contents/ui/sheets.js:1084
 msgid "Enter Location"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1038
+#: package/contents/ui/sheets.js:1047
 msgid "Search Current Folder"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1039
+#: package/contents/ui/sheets.js:1048
 msgid "Search Everywhere"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1040
+#: package/contents/ui/sheets.js:1049
 msgid "New Folder"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1041 package/contents/ui/sheets.js:1400
+#: package/contents/ui/sheets.js:1050 package/contents/ui/sheets.js:1409
 msgid "Rename"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1042 package/contents/ui/sheets.js:1143
+#: package/contents/ui/sheets.js:1051 package/contents/ui/sheets.js:1152
 msgid "Move to Trash"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1043 package/contents/ui/sheets.js:1144
+#: package/contents/ui/sheets.js:1052 package/contents/ui/sheets.js:1153
 msgid "Delete Permanently"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1044
+#: package/contents/ui/sheets.js:1053
 msgid "Properties"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1045
+#: package/contents/ui/sheets.js:1054
 msgid "Bookmark Current Location"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1047
+#: package/contents/ui/sheets.js:1056
 msgid "Select Items Matching"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1048 package/contents/ui/sheets.js:1082
+#: package/contents/ui/sheets.js:1057 package/contents/ui/sheets.js:1091
 msgid "Show or Hide Hidden Files"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1050 package/contents/ui/sheets.js:1084
+#: package/contents/ui/sheets.js:1059 package/contents/ui/sheets.js:1093
 msgid "List View"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1051
+#: package/contents/ui/sheets.js:1060
 msgid "Grid View"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1056
+#: package/contents/ui/sheets.js:1065
 msgid "Open Folder in Console"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1068
+#: package/contents/ui/sheets.js:1077
 msgid "Close All Windows"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1076
+#: package/contents/ui/sheets.js:1085
 msgid "Search for Files"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1077
+#: package/contents/ui/sheets.js:1086
 msgid "Split View"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1078
-msgid "Open a Terminal"
+#: package/contents/ui/sheets.js:1087
+msgid "Show or Hide the Terminal"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1079
+#: package/contents/ui/sheets.js:1088
 msgid "Shortcuts Pane"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1080
+#: package/contents/ui/sheets.js:1089
 msgid "Tree Pane"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1081
+#: package/contents/ui/sheets.js:1090
 msgid "Show or Hide the Menu Bar"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1083
+#: package/contents/ui/sheets.js:1092
 msgid "Icon View"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1085
+#: package/contents/ui/sheets.js:1094
 msgid "Compact View"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1098
+#: package/contents/ui/sheets.js:1107
 msgid "Save a Copy"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1104
+#: package/contents/ui/sheets.js:1113
 msgid "Go to Start of Document"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1105
+#: package/contents/ui/sheets.js:1114
 msgid "Go to End of Document"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1106
+#: package/contents/ui/sheets.js:1115
 msgid "Presentation"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1110 package/contents/ui/sheets.js:1138
+#: package/contents/ui/sheets.js:1119 package/contents/ui/sheets.js:1147
 msgid "Rotate Left"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1111 package/contents/ui/sheets.js:1137
+#: package/contents/ui/sheets.js:1120 package/contents/ui/sheets.js:1146
 msgid "Rotate Right"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1115
+#: package/contents/ui/sheets.js:1124
 msgid "Night Mode"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1116
+#: package/contents/ui/sheets.js:1125
 msgid "Highlight Text"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1117
+#: package/contents/ui/sheets.js:1126
 msgid "Add Bookmark"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1118
+#: package/contents/ui/sheets.js:1127
 msgid "Remove Bookmark"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1129
+#: package/contents/ui/sheets.js:1138
 msgid "Next Image"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1130
+#: package/contents/ui/sheets.js:1139
 msgid "Previous Image"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1131
+#: package/contents/ui/sheets.js:1140
 msgid "First Image"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1132
+#: package/contents/ui/sheets.js:1141
 msgid "Last Image"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1135
+#: package/contents/ui/sheets.js:1144
 msgid "Best Fit"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1136
+#: package/contents/ui/sheets.js:1145
 msgid "Original Size"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1139
+#: package/contents/ui/sheets.js:1148
 msgid "Edit Image"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1141
+#: package/contents/ui/sheets.js:1150
 msgid "Set as Background"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1142
+#: package/contents/ui/sheets.js:1151
 msgid "Open With"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1156
+#: package/contents/ui/sheets.js:1165
 msgid "Find a Document by Name"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1166
+#: package/contents/ui/sheets.js:1175
 msgid "Select Line"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1168
+#: package/contents/ui/sheets.js:1177
 msgid "Duplicate Line"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1171
+#: package/contents/ui/sheets.js:1180
 msgid "Text Wrapping"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1184 package/contents/ui/sheets.js:1210
-#: package/contents/ui/sheets.js:1434
+#: package/contents/ui/sheets.js:1193 package/contents/ui/sheets.js:1219
+#: package/contents/ui/sheets.js:1443
 msgid "Copy"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1185 package/contents/ui/sheets.js:1211
+#: package/contents/ui/sheets.js:1194 package/contents/ui/sheets.js:1220
 msgid "Paste"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1194
+#: package/contents/ui/sheets.js:1203
 msgid "Go to Tab 1 to 9"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1212
+#: package/contents/ui/sheets.js:1221
 msgid "Paste from Selection"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1213
+#: package/contents/ui/sheets.js:1222
 msgid "New Window in the Tab"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1214
+#: package/contents/ui/sheets.js:1223
 msgid "Close Window in the Tab"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1220
+#: package/contents/ui/sheets.js:1229
 msgid "Set Tab Title"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1221
+#: package/contents/ui/sheets.js:1230
 msgid "Next Layout"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1222
+#: package/contents/ui/sheets.js:1231
 msgid "Resize Window"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1223
+#: package/contents/ui/sheets.js:1232
 msgid "Scroll Line Up"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1224
+#: package/contents/ui/sheets.js:1233
 msgid "Scroll Line Down"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1225
+#: package/contents/ui/sheets.js:1234
 msgid "Scroll Page Up"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1226
+#: package/contents/ui/sheets.js:1235
 msgid "Scroll Page Down"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1227
+#: package/contents/ui/sheets.js:1236
 msgid "Previous Shell Prompt"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1228
+#: package/contents/ui/sheets.js:1237
 msgid "Next Shell Prompt"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1229
+#: package/contents/ui/sheets.js:1238
 msgid "Browse Scrollback"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1230
+#: package/contents/ui/sheets.js:1239
 msgid "Last Command Output"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1231
+#: package/contents/ui/sheets.js:1240
 msgid "Open a Visible URL"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1234
+#: package/contents/ui/sheets.js:1243
 msgid "Reset Font Size"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1235
+#: package/contents/ui/sheets.js:1244
 msgid "Insert Unicode Character"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1236
+#: package/contents/ui/sheets.js:1245
 msgid "Edit Configuration"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1237
+#: package/contents/ui/sheets.js:1246
 msgid "Reload Configuration"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1246
+#: package/contents/ui/sheets.js:1255
 msgid "Next Change"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1247
+#: package/contents/ui/sheets.js:1256
 msgid "Previous Change"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1248
+#: package/contents/ui/sheets.js:1257
 msgid "Push Change to the Left"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1249
+#: package/contents/ui/sheets.js:1258
 msgid "Push Change to the Right"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1250
+#: package/contents/ui/sheets.js:1259
 msgid "Pull Change from the Left"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1251
+#: package/contents/ui/sheets.js:1260
 msgid "Pull Change from the Right"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1252
+#: package/contents/ui/sheets.js:1261
 msgid "Delete Change"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1253
+#: package/contents/ui/sheets.js:1262
 msgid "Next Conflict"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1254
+#: package/contents/ui/sheets.js:1263
 msgid "Previous Conflict"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1255
+#: package/contents/ui/sheets.js:1264
 msgid "Next Pane"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1256
+#: package/contents/ui/sheets.js:1265
 msgid "Previous Pane"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1257
+#: package/contents/ui/sheets.js:1266
 msgid "Swap Panes"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1258
+#: package/contents/ui/sheets.js:1267
 msgid "New Comparison"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1260
+#: package/contents/ui/sheets.js:1269
 msgid "Save All"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1266
+#: package/contents/ui/sheets.js:1275
 msgid "Open Externally"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1267 package/contents/ui/sheets.js:1290
-#: package/contents/ui/sheets.js:1407
+#: package/contents/ui/sheets.js:1276 package/contents/ui/sheets.js:1299
+#: package/contents/ui/sheets.js:1416
 msgid "Refresh"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1286
+#: package/contents/ui/sheets.js:1295
 msgid "Zoom to Fit"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1291
+#: package/contents/ui/sheets.js:1300
 msgid "Center on Cursor"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1292
+#: package/contents/ui/sheets.js:1301
 msgid "Next Grid"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1293
+#: package/contents/ui/sheets.js:1302
 msgid "Previous Grid"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1294
+#: package/contents/ui/sheets.js:1303
 msgid "Switch Units"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1295
+#: package/contents/ui/sheets.js:1304
 msgid "Reset Local Coordinates"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1296
+#: package/contents/ui/sheets.js:1305
 msgid "Measure"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1297
+#: package/contents/ui/sheets.js:1306
 msgid "3D Viewer"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1298
+#: package/contents/ui/sheets.js:1307
 msgid "Update PCB from Schematic"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1299
+#: package/contents/ui/sheets.js:1308
 msgid "List of Shortcuts"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1301
+#: package/contents/ui/sheets.js:1310
 msgid "Project: New"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1302
+#: package/contents/ui/sheets.js:1311
 msgid "Project: Open"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1303
+#: package/contents/ui/sheets.js:1312
 msgid "Project: Schematic Editor"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1304
+#: package/contents/ui/sheets.js:1313
 msgid "Project: Symbol Editor"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1305
+#: package/contents/ui/sheets.js:1314
 msgid "Project: PCB Editor"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1306
+#: package/contents/ui/sheets.js:1315
 msgid "Project: Footprint Editor"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1307
+#: package/contents/ui/sheets.js:1316
 msgid "Schematic: Place Symbols"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1308
+#: package/contents/ui/sheets.js:1317
 msgid "Schematic: Place Power Symbols"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1309
+#: package/contents/ui/sheets.js:1318
 msgid "Schematic: Draw Wires"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1310
+#: package/contents/ui/sheets.js:1319
 msgid "Schematic: Draw Buses"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1311
+#: package/contents/ui/sheets.js:1320
 msgid "Schematic: Place Junctions"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1312
+#: package/contents/ui/sheets.js:1321
 msgid "Schematic: No Connect Flag"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1313
+#: package/contents/ui/sheets.js:1322
 msgid "Schematic: Place Net Labels"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1314
+#: package/contents/ui/sheets.js:1323
 msgid "Schematic: Place Global Labels"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1315
+#: package/contents/ui/sheets.js:1324
 msgid "Schematic: Place Hierarchical Labels"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1316
+#: package/contents/ui/sheets.js:1325
 msgid "Schematic: Draw Hierarchical Sheets"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1317
+#: package/contents/ui/sheets.js:1326
 msgid "Schematic: Draw Text"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1318
+#: package/contents/ui/sheets.js:1327
 msgid "Schematic: Move"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1319
+#: package/contents/ui/sheets.js:1328
 msgid "Schematic: Drag"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1320
+#: package/contents/ui/sheets.js:1329
 msgid "Schematic: Rotate"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1321
+#: package/contents/ui/sheets.js:1330
 msgid "Schematic: Mirror Horizontally"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1322
+#: package/contents/ui/sheets.js:1331
 msgid "Schematic: Mirror Vertically"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1323
+#: package/contents/ui/sheets.js:1332
 msgid "Schematic: Properties"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1324
+#: package/contents/ui/sheets.js:1333
 msgid "Schematic: Edit Value"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1325
+#: package/contents/ui/sheets.js:1334
 msgid "Schematic: Edit Reference"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1326
+#: package/contents/ui/sheets.js:1335
 msgid "Schematic: Edit Footprint"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1327
+#: package/contents/ui/sheets.js:1336
 msgid "Schematic: Autoplace Fields"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1328
+#: package/contents/ui/sheets.js:1337
 msgid "Schematic: Repeat Last Item"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1329
+#: package/contents/ui/sheets.js:1338
 msgid "Schematic: Show Datasheet"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1330
+#: package/contents/ui/sheets.js:1339
 msgid "Schematic: Highlight Net"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1331
+#: package/contents/ui/sheets.js:1340
 msgid "Schematic: Leave Sheet"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1332
+#: package/contents/ui/sheets.js:1341
 msgid "Schematic: Hierarchy Navigator"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1333
+#: package/contents/ui/sheets.js:1342
 msgid "PCB: Route Single Track"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1334
+#: package/contents/ui/sheets.js:1343
 msgid "PCB: Route Differential Pair"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1335
+#: package/contents/ui/sheets.js:1344
 msgid "PCB: Tune Track Length"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1336
+#: package/contents/ui/sheets.js:1345
 msgid "PCB: Place Vias"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1337
+#: package/contents/ui/sheets.js:1346
 msgid "PCB: Place Footprints"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1338
+#: package/contents/ui/sheets.js:1347
 msgid "PCB: Move"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1339
+#: package/contents/ui/sheets.js:1348
 msgid "PCB: Move Exactly"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1340
+#: package/contents/ui/sheets.js:1349
 msgid "PCB: Get and Move Footprint"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1341
+#: package/contents/ui/sheets.js:1350
 msgid "PCB: Drag (45 Degree Mode)"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1342
+#: package/contents/ui/sheets.js:1351
 msgid "PCB: Drag (Free Angle)"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1343
+#: package/contents/ui/sheets.js:1352
 msgid "PCB: Rotate"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1344
+#: package/contents/ui/sheets.js:1353
 msgid "PCB: Change Side or Flip"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1345
+#: package/contents/ui/sheets.js:1354
 msgid "PCB: Properties"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1346
+#: package/contents/ui/sheets.js:1355
 msgid "PCB: Lock or Unlock"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1347
+#: package/contents/ui/sheets.js:1356
 msgid "PCB: Select or Expand Connection"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1348
+#: package/contents/ui/sheets.js:1357
 msgid "PCB: Delete Full Track"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1349
+#: package/contents/ui/sheets.js:1358
 msgid "PCB: Draw Lines"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1350
+#: package/contents/ui/sheets.js:1359
 msgid "PCB: Draw Filled Zones"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1351
+#: package/contents/ui/sheets.js:1360
 msgid "PCB: Fill All Zones"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1352
+#: package/contents/ui/sheets.js:1361
 msgid "PCB: Unfill All Zones"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1353
+#: package/contents/ui/sheets.js:1362
 msgid "PCB: Next Track Width"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1354
+#: package/contents/ui/sheets.js:1363
 msgid "PCB: Previous Track Width"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1355
+#: package/contents/ui/sheets.js:1364
 msgid "PCB: Next Layer"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1356
+#: package/contents/ui/sheets.js:1365
 msgid "PCB: Previous Layer"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1357
+#: package/contents/ui/sheets.js:1366
 msgid "PCB: Front Copper Layer"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1358
+#: package/contents/ui/sheets.js:1367
 msgid "PCB: Back Copper Layer"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1359
+#: package/contents/ui/sheets.js:1368
 msgid "PCB: Highlight Net"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1370
+#: package/contents/ui/sheets.js:1379
 msgid "Basic Mode"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1371
+#: package/contents/ui/sheets.js:1380
 msgid "Advanced Mode"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1372
+#: package/contents/ui/sheets.js:1381
 msgid "Financial Mode"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1373
+#: package/contents/ui/sheets.js:1382
 msgid "Programming Mode"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1374
+#: package/contents/ui/sheets.js:1383
 msgid "Conversion Mode"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1375
+#: package/contents/ui/sheets.js:1384
 msgid "Keyboard Mode"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1376
+#: package/contents/ui/sheets.js:1385
 msgid "Clear Display"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1377
+#: package/contents/ui/sheets.js:1386
 msgid "Clear History"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1378
+#: package/contents/ui/sheets.js:1387
 msgid "Previous in History"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1379
+#: package/contents/ui/sheets.js:1388
 msgid "Next in History"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1380
+#: package/contents/ui/sheets.js:1389
 msgid "Square Root"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1381
+#: package/contents/ui/sheets.js:1390
 msgid "Inverse"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1382
+#: package/contents/ui/sheets.js:1391
 msgid "Pi"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1383
+#: package/contents/ui/sheets.js:1392
 msgid "Superscript Digits"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1384
+#: package/contents/ui/sheets.js:1393
 msgid "Subscript Digits"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1395
+#: package/contents/ui/sheets.js:1404
 msgid "New Archive"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1397
+#: package/contents/ui/sheets.js:1406
 msgid "Extract"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1398
+#: package/contents/ui/sheets.js:1407
 msgid "Archive Properties"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1404
+#: package/contents/ui/sheets.js:1413
 msgid "View All Files"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1405
+#: package/contents/ui/sheets.js:1414
 msgid "View as a Folder"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1408
+#: package/contents/ui/sheets.js:1417
 msgid "Stop the Operation"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1417
+#: package/contents/ui/sheets.js:1426
 msgid "Apply All Operations"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1418
+#: package/contents/ui/sheets.js:1427
 msgid "Undo Last Operation"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1419
+#: package/contents/ui/sheets.js:1428
 msgid "Refresh Devices"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1420 package/contents/ui/sheets.js:1441
+#: package/contents/ui/sheets.js:1429 package/contents/ui/sheets.js:1450
 msgid "Help"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1430
+#: package/contents/ui/sheets.js:1439
 msgid "New Screenshot"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1431
+#: package/contents/ui/sheets.js:1440
 msgid "Accept the Selected Area"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1436
+#: package/contents/ui/sheets.js:1445
 msgid "Undo"
 msgstr ""
 
-#: package/contents/ui/sheets.js:1437
+#: package/contents/ui/sheets.js:1446
 msgid "Redo"
 msgstr ""

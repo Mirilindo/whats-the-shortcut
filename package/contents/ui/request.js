@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // Address of a new, pre-filled GitHub issue asking for the shortcut list of an application.
-// Only opened in the browser: nothing is sent until the user submits it there. In English,
-// like the project. Plain JS: tests/test_request.js.
+// Only opened in the browser: no issue is created until the user submits it there. In
+// English, like the project. Plain JS: tests/test_request.js.
 function requestUrl(appName, appId) {
     const title = "Shortcut list for " + (appName || "…")
     const body = [
