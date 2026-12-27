@@ -103,11 +103,13 @@ Item {
 
     // Finds the D-Bus name owned by `pid`, then reads the actions of its window titled
     // `windowTitle` (the task's title, e.g. "notes.txt — Kate").
+    // appId: the task's, "org.kde.gwenview".
     property string windowTitle: ""
-    function load(pid, windowTitle) {
+    function load(pid, windowTitle, appId) {
         generation++
         queue.cancel()             // the calls of the previous load: not sent any more
         source.windowTitle = windowTitle || ""
+        anonymous = []
         ambiguous = false
         notAnswering = false
         // `loading` goes true BEFORE the entries are emptied: whoever reacts to the empty
@@ -127,16 +129,44 @@ Item {
             // Otherwise (e.g. "org.kde.kwalletmanager", no pid), ask each org.kde.* name its pid,
             // until one matches: the questions not sent yet are then dropped (`wanted`).
             const candidates = (names || []).filter(n => n.startsWith("org.kde."))
+            const notFound = () => source.findAnonymous(names || [], pid, appId || "", gen)
             let pending = candidates.length, found = false
-            if (pending === 0) { source.loading = false; return }
+            if (pending === 0) { notFound(); return }
             for (const n of candidates)
                 call("org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus",
                      "GetConnectionUnixProcessID", [new DBus.string(n)], owner => {
                     if (gen !== source.generation || found) return
                     if (Number(owner) === Number(pid)) { found = true; source.pinOwner(String(n), pid, gen) }
-                    else if (--pending === 0) source.loading = false
+                    else if (--pending === 0) notFound()
                 }, () => !found)
         })
+    }
+
+    // Some KDE apps (Gwenview) publish their actions without taking any name on the bus: look
+    // for their connections among the unique names (":1.42"). Only for org.kde.* apps: it is
+    // a question per connection of the session, useless for Firefox and the like.
+    property var anonymous: []     // unique names of the process, not read yet
+    function findAnonymous(names, pid, appId, gen) {
+        const unique = appId.startsWith("org.kde.") ? names.filter(n => n.startsWith(":")) : []
+        if (unique.length === 0) { loading = false; return }
+        const own = []
+        let pending = unique.length
+        for (const n of unique)
+            call("org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus",
+                 "GetConnectionUnixProcessID", [new DBus.string(n)], owner => {
+                if (gen !== source.generation) return
+                if (Number(owner) === Number(pid)) own.push(String(n))
+                if (--pending > 0) return
+                source.anonymous = own
+                source.readNextAnonymous(gen)
+            })
+    }
+    // A process can have several connections: read them until one has actions.
+    function readNextAnonymous(gen) {
+        const next = anonymous[0]
+        anonymous = anonymous.slice(1)
+        if (next) readService(next, gen)
+        else loading = false
     }
 
     // Reads and runs the actions through the UNIQUE name of the connection that owns `name`
@@ -193,7 +223,7 @@ Item {
     // single match (two windows on the same folder…): read the first one, but `ambiguous`.
     function pickWindow(service, windows, gen) {
         const paths = Object.keys(windows).sort()
-        if (paths.length === 0) { loading = false; return }
+        if (paths.length === 0) { readNextAnonymous(gen); return }
         if (paths.length === 1) { readActions(service, windows[paths[0]], gen); return }
         const titles = {}
         let pending = paths.length

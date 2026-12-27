@@ -98,7 +98,7 @@ PlasmoidItem {
         return idx ? String(tasks.data(idx, Qt.DisplayRole) || "") : ""
     }
     function loadApp() {
-        appShortcuts.load(root.lastPid, root.lastWindowTitle())
+        appShortcuts.load(root.lastPid, root.lastWindowTitle(), root.lastAppId)
     }
 
     // On opening: reload everything (shortcuts may have changed, the app too), then go back
